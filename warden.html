@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SAT Reading Practice — Deep Dive — The Warden, Chapter V | M2 Education</title>
+<style>
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;max-width:760px;margin:0 auto;padding:20px;line-height:1.5;color:#111}
+.brand{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#14532D;font-weight:700}
+h1{font-size:22px} h2{font-size:18px}
+button{padding:10px 18px;font-size:16px;cursor:pointer;border-radius:8px;border:1px solid #14532D;background:#14532D;color:#fff}
+button.secondary{background:#fff;color:#14532D}
+input{padding:8px;font-size:16px;width:100%;box-sizing:border-box;margin:6px 0 12px}
+.q{border:1px solid #ddd;border-radius:10px;padding:14px;margin:14px 0}
+.q p{margin:0 0 8px;font-weight:600}
+.q .skill{font-size:13px;color:#14532D;font-weight:700;margin-bottom:6px}
+.q .extra{border:1px solid #eee;border-radius:8px;padding:10px 12px;margin:10px 0;background:#fcfcfa;font-weight:400;line-height:1.6}
+.q .extra h3{font-size:15px;margin:0 0 6px}
+.q .extra table{border-collapse:collapse;margin:8px 0}
+.q .extra th,.q .extra td{border:1px solid #ccc;padding:6px 12px;text-align:left}
+label{display:block;padding:6px 0;cursor:pointer}
+label.correct-opt{background:#e8f5e9;border-radius:6px}
+label.wrong-opt{background:#fdecea;border-radius:6px}
+.correct{color:#14532D;font-weight:700} .wrong{color:#b91c1c;font-weight:700}
+.explain{margin-top:10px;padding:10px 12px;border-radius:8px;background:#f4f7f4;font-weight:400}
+.review{border-top:1px solid #ddd;padding:10px 0}
+.hidden{display:none}
+.passage{border:1px solid #ddd;border-radius:10px;padding:16px;margin:14px 0;background:#fafaf7;line-height:1.7}
+.passage h2{margin-top:0}
+.passage p{font-weight:400}
+#progress{font-weight:700;color:#14532D}
+</style>
+</head>
+<body>
+<p class="brand">M2 Education | Teacher Elise</p>
+<p class="back"><a href="index.html">&larr; Back to all practice 全部练习</a></p>
+<h1>SAT Reading Practice — Deep Dive — The Warden, Chapter V</h1>
+<p>Read the passage. Choose the best answer for each question. You get feedback right away, with an explanation for every question.</p>
+
+<div id="start">
+  <label>Name 姓名 <input id="studentName" placeholder="Your name"></label>
+  <label>Class 班级 <input id="studentClass" placeholder="Your class"></label>
+  <p>Questions: 5 &nbsp;·&nbsp; You get exactly one retry. &nbsp;·&nbsp; No login needed.</p>
+  <button onclick="startQuiz()">Start 开始做题</button>
+</div>
+
+<div id="quiz" class="hidden">
+  <div class="passage">
+    <h2>Passage &mdash; The Warden, Chapter V (Anthony Trollope, 1855)</h2>
+    <p>Though doubt and hesitation disturbed the rest of our poor warden, no such weakness perplexed the nobler breast of his son-in-law. As the indomitable cock preparing for the combat sharpens his spurs, shakes his feathers, and erects his comb, so did the archdeacon arrange his weapons for the coming war, without misgiving and without fear. That he was fully confident of the justice of his cause let no one doubt. Many a man can fight his battle with good courage, but with a doubting conscience. Such was not the case with Dr Grantly. He did not believe in the Gospel with more assurance than he did in the sacred justice of all ecclesiastical revenues. When he put his shoulder to the wheel to defend the income of the present and future precentors of Barchester, he was animated by as strong a sense of a holy cause, as that which gives courage to a missionary in Africa, or enables a sister of mercy to give up the pleasures of the world for the wards of a hospital. He was about to defend the holy of holies from the touch of the profane; to guard the citadel of his church from the most rampant of its enemies; to put on his good armour in the best of fights, and secure, if possible, the comforts of his creed for coming generations of ecclesiastical dignitaries. The work was not without its drawbacks, its labours, and its cares; but it was one which his heart and soul were in. His heart was happy, and his courage was buoyant. The work itself he was not afraid of; it demanded a buoyant courage, and a heart happy in its toil; and that his heart was happy, and his courage was buoyant, let no man doubt.</p>
+  </div>
+  <p id="progress">Answered: 0 / 5</p>
+  <div id="questions"></div>
+</div>
+
+<div id="result" class="hidden">
+  <h2 id="scoreLine"></h2>
+  <p id="copyLine"></p>
+  <button onclick="copyScore()">Copy score 复制成绩</button>
+  <span id="retryArea"></span>
+  <h2>Answer review 答案回顾</h2>
+  <div id="review"></div>
+</div>
+
+<script>
+const LESSON_ID = "SAT-Warden-1";
+const RESULT_LABEL = "SAT Reading The Warden Ch. 5";
+const TOTAL = 5;
+const QUESTIONS = [
+{"id":"Q1","type":"Main Idea","q":"Which choice best states the main purpose of the passage?","o":["To explain why the warden's doubts have made him give up the defense of the hospital's income.","To contrast the warden's hesitation with the archdeacon's unshakeable confidence, using admiring language that also carries a note of irony.","To reveal that the archdeacon secretly doubts the justice of the church's revenues.","To trace the history of ecclesiastical revenues in Barchester."],"a":1,"e":"The passage opens by setting the warden's doubt against the archdeacon's certainty, then piles up heroic and religious images to show how completely sure Dr Grantly is — a praise that is also faintly mocking, since the cause he champions is money. • A is wrong because the warden is mentioned only in contrast; the passage never says he has given anything up. • C is wrong because the passage states the opposite: \"Such was not the case with Dr Grantly.\" • D is wrong because no history of the revenues is given anywhere in the passage."},
+{"id":"Q2","type":"Detail","q":"According to the passage, the narrator compares the strength of the archdeacon's sense of a holy cause to the courage of which figures?","o":["A missionary in Africa and a sister of mercy in a hospital.","The present and future precentors of Barchester.","A soldier and a general preparing for battle.","The warden and the other doubters of the hospital's cause."],"a":0,"e":"The passage says he was animated by as strong a sense of a holy cause \"as that which gives courage to a missionary in Africa, or enables a sister of mercy to give up the pleasures of the world for the wards of a hospital.\" • B is wrong because the precentors are the people whose income he means to defend, not figures his courage is compared to. • C is wrong because the passage uses battle imagery metaphorically (armour, citadel, fight) but never names soldiers or generals. • D is wrong because the warden and other doubters are set in contrast to the archdeacon, not offered as a comparison for his zeal."},
+{"id":"Q3","type":"Inference","q":"The grand comparisons to missionary work, holy wars, and armored combat most strongly suggest that the narrator","o":["regards the archdeacon's mission as every bit as noble as a missionary's sacrifice.","sees the archdeacon's defense of church wealth as a self-interested project dressed in the language of religion.","considers the archdeacon's vigor proof that he is the true spiritual leader of Barchester.","believes the hospital's enemies are more dangerous than the church's."],"a":1,"e":"The mismatch between the lofty imagery (holy of holies, missionary, sister of mercy) and the actual object of the fight (the income of the precentors) lets the reader infer that the narrator is quietly mocking a financial interest that wears religious clothing. • A is wrong because it takes the comparison at face value and ignores the irony created by what the archdeacon is actually defending. • C is wrong because the passage praises his vigor and confidence, not his spiritual authority. • D is wrong because the passage never ranks the two sets of enemies against each other."},
+{"id":"Q4","type":"Vocabulary in Context","q":"As it is used in the passage, \"buoyant\" most nearly means","o":["floating or rising on a liquid.","cheerful and resilient.","inflated by an exaggerated sense of his own importance.","uncertain and easily discouraged."],"a":1,"e":"The word is paired with happiness and steadiness: the work \"demanded a buoyant courage, and a heart happy in its toil,\" and the archdeacon's \"heart was happy, and his courage was buoyant.\" In context it means light-hearted and unflagging. • A is the literal meaning of the word, but nothing in the passage involves water or floating. • C is tempting because the passage is ironic, yet \"buoyant\" describes his courage, not his opinion of himself. • D is the opposite of the passage, which stresses that he acts \"without misgiving and without fear.\""},
+{"id":"Q5","type":"Command of Evidence","q":"Which quotation from the passage best supports the claim that the archdeacon regarded the defense of the church's income as a matter of absolute moral certainty?","o":["\"As the indomitable cock preparing for the combat sharpens his spurs, shakes his feathers, and erects his comb, so did the archdeacon arrange his weapons for the coming war.\"","\"Many a man can fight his battle with good courage, but with a doubting conscience.\"","\"He did not believe in the Gospel with more assurance than he did in the sacred justice of all ecclesiastical revenues.\"","\"to secure, if possible, the comforts of his creed for coming generations of ecclesiastical dignitaries.\""],"a":2,"e":"This line measures his trust in the justice of church revenues against his trust in the Gospel itself, which is the clearest evidence that he considered the revenues beyond question. • A shows that he was preparing eagerly for a fight, not that he was certain the fight was righteous. • B describes other men in general and sets up the contrast; it says nothing about the archdeacon's own convictions. • D states his goal, and the phrase \"if possible\" works against the idea of absolute certainty."}
+];
+
+function shuffle(arr){for(let i=arr.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]];}return arr;}
+
+let order=[], attempts=0, answered=0, correct=0, lastResult=null;
+
+function startQuiz(){
+  const name=document.getElementById('studentName').value.trim();
+  const cls=document.getElementById('studentClass').value.trim();
+  if(!name||!cls){alert('Please fill in your name and class. 请先填姓名和班级。');return;}
+  // Shuffle question order on load; each question keeps its skill label.
+  // Options are shuffled too, fresh on every start/retry.
+  order = shuffle(QUESTIONS.map(qq=>({q:qq, opts: shuffle(qq.o.map((t,oi)=>({t, oi}))), done:false, isRight:false, chosen:null})));
+  answered=0; correct=0;
+  document.getElementById('progress').textContent='Answered: 0 / '+TOTAL;
+  const box=document.getElementById('questions'); box.innerHTML='';
+  order.forEach((item,n)=>{
+    const d=document.createElement('div'); d.className='q'; d.id='qbox'+n;
+    let html='<p class="skill">'+item.q.id+' · '+item.q.type+'</p>';
+    html+='<p>'+(n+1)+'. '+item.q.q+'</p>';
+    if(item.q.extra){ html+='<div class="extra">'+item.q.extra+'</div>'; }
+    item.opts.forEach((opt,oi)=>{
+      html+='<label><input type="radio" name="q'+n+'" value="'+oi+'" onclick="answerQuestion('+n+','+oi+')"> '+String.fromCharCode(65+oi)+'. '+opt.t+'</label>';
+    });
+    html+='<div class="explain hidden" id="exp'+n+'"></div>';
+    d.innerHTML=html;
+    box.appendChild(d);
+  });
+  document.getElementById('start').classList.add('hidden');
+  document.getElementById('result').classList.add('hidden');
+  document.getElementById('quiz').classList.remove('hidden');
+  window.scrollTo(0,0);
+}
+
+function answerQuestion(n, oi){
+  const item=order[n];
+  if(item.done) return;
+  item.done=true; item.chosen=item.opts[oi];
+  item.isRight = item.chosen.oi===item.q.a;
+  if(item.isRight) correct++;
+  answered++;
+  // Lock this question and mark the options.
+  const box=document.getElementById('qbox'+n);
+  const labels=box.querySelectorAll('label');
+  labels.forEach((lab,li)=>{
+    const inp=lab.querySelector('input');
+    inp.disabled=true;
+    if(item.opts[li].oi===item.q.a){ lab.classList.add('correct-opt'); }
+    else if(li===oi){ lab.classList.add('wrong-opt'); }
+  });
+  const exp=document.getElementById('exp'+n);
+  exp.innerHTML=(item.isRight?'<span class="correct">✓ Correct</span>':'<span class="wrong">✗ Wrong</span> — the correct answer is <b>'+String.fromCharCode(65+item.opts.findIndex(o=>o.oi===item.q.a))+'. '+item.q.o[item.q.a]+'</b>')+'<br>'+item.q.e;
+  exp.classList.remove('hidden');
+  document.getElementById('progress').textContent='Answered: '+answered+' / '+TOTAL;
+  if(answered===TOTAL){ showReport(); }
+}
+
+function showReport(){
+  attempts++;
+  const name=document.getElementById('studentName').value.trim();
+  const cls=document.getElementById('studentClass').value.trim();
+  lastResult={name, class:cls, lesson: LESSON_ID, score:correct, total:TOTAL, attempts};
+  saveScore(lastResult);
+  document.getElementById('scoreLine').textContent = name+' — Score: '+correct+' / '+TOTAL;
+  document.getElementById('copyLine').textContent = 'Score: '+correct+'/'+TOTAL+', correct: '+correct+'. Copy it and send it to your teacher.';
+  const rev=document.getElementById('review'); rev.innerHTML='';
+  order.forEach((item,n)=>{
+    const d=document.createElement('div'); d.className='review';
+    d.innerHTML='<p>'+(n+1)+'. ['+item.q.id+' · '+item.q.type+'] '+item.q.q+' — '+(item.isRight?'<span class="correct">✓ Correct</span>':'<span class="wrong">✗ Wrong</span>')+'</p>'
+      +'<p>Your answer: '+(item.chosen?item.chosen.t:'Not answered')+'</p>'
+      +'<p>Correct answer: '+item.q.o[item.q.a]+'</p>'
+      +'<p>'+item.q.e+'</p>';
+    rev.appendChild(d);
+  });
+  const ra=document.getElementById('retryArea');
+  if(attempts<2){ ra.innerHTML='<button class="secondary" onclick="startQuiz()">Retry once 再做一次</button>'; }
+  else { ra.innerHTML='<span>You have already retried once. 你已经重做过一次了。</span>'; }
+  document.getElementById('result').classList.remove('hidden');
+  window.scrollTo(0,0);
+}
+
+function copyScore(){
+  if(!lastResult) return;
+  const text = lastResult.name+' '+lastResult.class+' '+RESULT_LABEL+': '+lastResult.score+'/'+lastResult.total+', correct '+lastResult.score;
+  navigator.clipboard.writeText(text).then(()=>alert('Copied! 已复制。'));
+}
+
+const SUPABASE_URL = "https://eevflnkhcramoqaxvooo.supabase.co";
+const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVldmZsbmtoY3JhbW9xYXh2b29vIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYzMjA0NzEsImV4cCI6MjExMTg5NjQ3MX0.T5_9D7rtUAmsTPzGbrZ7VSXoavaPHI2YyvEx_VRhzQY";
+
+async function saveScore(r){
+  if(!SUPABASE_URL || !SUPABASE_ANON_KEY) return;
+  try{
+    await fetch(SUPABASE_URL+'/rest/v1/results',{method:'POST',headers:{'apikey':SUPABASE_ANON_KEY,'Authorization':'Bearer '+SUPABASE_ANON_KEY,'Content-Type':'application/json','Prefer':'return=minimal'},body:JSON.stringify({name:r.name,class:r.class,lesson:r.lesson,score:r.score,correct_count:r.score,submitted_at:new Date().toISOString(),book:'sat',total_count:r.total})});
+  }catch(e){ /* keep the quiz working even if saving fails */ }
+}
+
+</script>
+</body>
+</html>
