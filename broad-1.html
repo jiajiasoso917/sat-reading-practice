@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SAT Reading Practice — Passage 1: Literary Fiction | M2 Education</title>
+<style>
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;max-width:760px;margin:0 auto;padding:20px;line-height:1.5;color:#111}
+.brand{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#14532D;font-weight:700}
+h1{font-size:22px} h2{font-size:18px}
+button{padding:10px 18px;font-size:16px;cursor:pointer;border-radius:8px;border:1px solid #14532D;background:#14532D;color:#fff}
+button.secondary{background:#fff;color:#14532D}
+input{padding:8px;font-size:16px;width:100%;box-sizing:border-box;margin:6px 0 12px}
+.q{border:1px solid #ddd;border-radius:10px;padding:14px;margin:14px 0}
+.q p{margin:0 0 8px;font-weight:600}
+.q .skill{font-size:13px;color:#14532D;font-weight:700;margin-bottom:6px}
+.q .extra{border:1px solid #eee;border-radius:8px;padding:10px 12px;margin:10px 0;background:#fcfcfa;font-weight:400;line-height:1.6}
+.q .extra h3{font-size:15px;margin:0 0 6px}
+.q .extra table{border-collapse:collapse;margin:8px 0}
+.q .extra th,.q .extra td{border:1px solid #ccc;padding:6px 12px;text-align:left}
+label{display:block;padding:6px 0;cursor:pointer}
+label.correct-opt{background:#e8f5e9;border-radius:6px}
+label.wrong-opt{background:#fdecea;border-radius:6px}
+.correct{color:#14532D;font-weight:700} .wrong{color:#b91c1c;font-weight:700}
+.explain{margin-top:10px;padding:10px 12px;border-radius:8px;background:#f4f7f4;font-weight:400}
+.review{border-top:1px solid #ddd;padding:10px 0}
+.hidden{display:none}
+.passage{border:1px solid #ddd;border-radius:10px;padding:16px;margin:14px 0;background:#fafaf7;line-height:1.7}
+.passage h2{margin-top:0}
+.passage p{font-weight:400}
+#progress{font-weight:700;color:#14532D}
+.back{font-size:14px}
+.card{border:1px solid #ddd;border-radius:10px;padding:14px 16px;margin:14px 0}
+.card h2{margin:0 0 6px}
+.card ul{margin:6px 0 0;padding-left:20px}
+.card li{margin:4px 0}
+.card a{color:#14532D}
+</style>
+</head>
+<body>
+<p class="brand">M2 Education | Teacher Elise</p>
+<p class="back"><a href="index.html">&larr; Back to all practice 全部练习</a></p>
+<h1>SAT Reading Practice — Passage 1: Literary Fiction</h1>
+<p>Read the passage. Choose the best answer for each question. You get feedback right away, with an explanation for every question.</p>
+
+<div id="start">
+  <label>Name 姓名 <input id="studentName" placeholder="Your name"></label>
+  <label>Class 班级 <input id="studentClass" placeholder="Your class"></label>
+  <p>Questions: 5 &nbsp;·&nbsp; You get exactly one retry. &nbsp;·&nbsp; No login needed.</p>
+  <button onclick="startQuiz()">Start 开始做题</button>
+</div>
+
+<div id="quiz" class="hidden">
+<div class="passage">
+<h2>Passage 1 — Literary Fiction</h2>
+<p>The summer my grandmother decided to stop speaking, the house on Arden Street seemed to hold its breath. She had not lost her voice; she simply withdrew it, as one draws a curtain against a bright light. For six weeks she communicated in notes on the backs of grocery receipts, her handwriting small and sloping, the words chosen with a care that made each sentence feel like a verdict.</p>
+<p>I was fourteen and had been sent to stay with her while my parents traveled for my father&#x27;s work. I had resented the arrangement from the moment it was proposed. The house smelled of lavender and old paper, of things preserved rather than lived in. I wanted the company of my own age and the unguarded freedoms of a typical summer. Instead I was given silence.</p>
+<p>At first I mistook her quiet for a kind of punishment. I imagined I had done something to offend her—some thoughtless remark, some failure to appreciate the guest room. I strained to hear the scratch of her pencil, desperate to discern the mood behind the scrawl. The notes offered little: The milk is in the icebox. The storm will   come   by   evening. They   were   practical   to   the   point   of   cruelty,   as   though   she   had   reduced   human interchange to a list of chores.</p>
+<p>One afternoon in late July, I found her in the garden beneath the overgrown lilac. She was watching finches at the feeder, her face oddly young in the light. On the bench beside her lay a notebook, its pages filled not with instructions but with long, flowing passages in her same sloping hand. I opened it. The pages described the finches—their quarrels, the yellow on the male&#x27;s breast—and the lilac, the weather, the heat rising from the lawn in shimmering waves. It was a record of observation so attentive that I felt I had stumbled into a private room.</p>
+<p>She saw me looking and did not move away. &quot;I stopped talking,&quot; she said, and her voice was rusty from disuse, &quot;because I wanted to hear what everything else was saying. You can&#x27;t listen and speak at the same time. Not really.&quot;</p>
+<p>I did not understand her then. I nodded, awkward, and closed it. But in the weeks that followed I began to notice what she had noticed: the rhythm of rain on the roof, the way light changed across the floor, the small negotiations of the birds. The house on Arden Street had never been holding its breath. It had been speaking all along, and I had simply never learned to listen.</p>
+<p>When my parents returned in August, I found it difficult to resume ordinary conversation. I had grown accustomed to a kind of attention that measured the space between words. My grandmother, speaking again in short, experimental sentences, would catch my eye across the table. Neither of us needed to say anything. We had both learned the value of what is left unsaid.</p>
+  </div>
+  <p id="progress">Answered: 0 / 5</p>
+  <div id="questions"></div>
+</div>
+
+<div id="result" class="hidden">
+  <h2 id="scoreLine"></h2>
+  <p id="copyLine"></p>
+  <button onclick="copyScore()">Copy score 复制成绩</button>
+  <span id="retryArea"></span>
+  <h2>Answer review 答案回顾</h2>
+  <div id="review"></div>
+</div>
+
+<script>
+const LESSON_ID = "SAT-Broad-P1";
+const RESULT_LABEL = "SAT Reading Broad Practice Passage 1";
+const TOTAL = 5;
+const QUESTIONS = [{"id": "Q1", "type": "Information and Ideas · Central Ideas and Details", "q": "Which choice best states the main idea of the passage?", "extra": null, "o": ["The narrator learns to appreciate the natural world during a difficult summer away from home.", "A grandmother&#x27;s unusual silence teaches her granddaughter a new way of attending to the world.", "A summer spent apart from her parents draws the narrator closer to her grandmother through written correspondence.", "The narrator comes to regret the resentment she felt toward her grandmother at the start of the summer."], "a": 1, "e": "is correct because the passage traces the narrator&#x27;s movement from resentment and confusion toward an understanding of why her grandmother stops speaking, culminating in the narrator&#x27;s admission that she has learned to value silence and attentive listening. Choice A is too narrow: the natural world matters, but it is the means of the lesson, not the lesson itself. Choice C reduces the passage to a story about correspondence, ignoring the central role of silence. Choice D overstates a minor element; the narrator does not dwell on regret but on newly acquired understanding."}, {"id": "Q2", "type": "Information and Ideas · Details", "q": "According to the passage, how does the grandmother communicate during her six weeks of silence?", "extra": null, "o": ["She writes brief notes on the backs of grocery receipts.", "She refuses to leave the house except to tend the garden.", "She communicates only through a notebook that she keeps hidden from the narrator.", "She records the sounds of the birds with a device kept in the garden."], "a": 0, "e": "is correct; the passage states directly that &quot;she communicated in notes written on the backs of grocery receipts.&quot; Choice B is unsupported—the grandmother does tend the garden, but nothing says she refuses to leave the house. Choice C is wrong because the notebook is discovered openly on the bench, not kept hidden, and it is not her means of ordinary communication. Choice D invents a recording device that never appears in the passage."}, {"id": "Q3", "type": "Information and Ideas · Inference", "q": "It can most reasonably be inferred that the narrator&#x27;s initial reaction to her grandmother&#x27;s silence is shaped by", "extra": null, "o": ["her belief that she has caused the silence through her own behavior.", "her lasting dislike of the natural world around Arden Street.", "specific instructions from her parents about how to behave.", "a childhood fear of written communication."], "a": 0, "e": "is correct because the narrator says she &quot;mistook her quiet for a kind of punishment&quot; and &quot;imagined I had done something to offend her.&quot; Choice B is contradicted by the narrator&#x27;s eventual interest in the birds and light. Choice C is unsupported; her parents&#x27; instructions are never mentioned. Choice D is contradicted by the narrator&#x27;s own eager reading of the receipts and the notebook."}, {"id": "Q4", "type": "Craft and Structure · Words in Context", "q": "As used in the passage, the word &quot;verdict&quot; most nearly means", "extra": null, "o": ["a formal legal ruling.", "a solemn and definitive pronouncement.", "an expression of quiet disappointment.", "a summary of the evidence in a case."], "a": 1, "e": "is correct. The notes are &quot;chosen with a care that made each sentence feel like a verdict&quot;—that is, weighty, deliberate, and final, like a solemn pronouncement. Choice A is too literal: there is no courtroom context. Choice C introduces disappointment, which the passage does not suggest. Choice D describes a summary of evidence, which does not fit the sense of a definitive, carefully weighed statement."}, {"id": "Q5", "type": "Information and Ideas · Command of Evidence", "q": "Which quotation from the passage most effectively illustrates the claim that the narrator&#x27;s understanding of her grandmother deepens only after she observes her in the garden?", "extra": null, "o": ["&quot;The milk is in the icebox. The storm will come by evening.&quot;", "&quot;I wanted the company of people my own age.&quot;", "&quot;It was a record of observation so attentive that I felt I had stumbled into a private room.&quot;", "&quot;My grandmother, speaking again in short, experimental sentences...&quot;"], "a": 2, "e": "is correct because this sentence occurs at the moment the narrator opens the notebook in the garden and first grasps the depth of her grandmother&#x27;s inner life. Choice A is an example of the shallow notes that characterize the narrator&#x27;s earlier misunderstanding. Choice B describes her initial resentment, before any deepening. Choice D describes the end of the summer, after the change has already taken place, so it does not illustrate the moment of deepening."}];
+
+function shuffle(arr){for(let i=arr.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]];}return arr;}
+
+let order=[], attempts=0, answered=0, correct=0, lastResult=null;
+
+function startQuiz(){
+  const name=document.getElementById('studentName').value.trim();
+  const cls=document.getElementById('studentClass').value.trim();
+  if(!name||!cls){alert('Please fill in your name and class. 请先填姓名和班级。');return;}
+  order = shuffle(QUESTIONS.map(qq=>({q:qq, opts: shuffle(qq.o.map((t,oi)=>({t, oi}))), done:false, isRight:false, chosen:null})));
+  answered=0; correct=0;
+  document.getElementById('progress').textContent='Answered: 0 / '+TOTAL;
+  const box=document.getElementById('questions'); box.innerHTML='';
+  order.forEach((item,n)=>{
+    const d=document.createElement('div'); d.className='q'; d.id='qbox'+n;
+    let html='<p class="skill">'+item.q.id+' · '+item.q.type+'</p>';
+    html+='<p>'+(n+1)+'. '+item.q.q+'</p>';
+    if(item.q.extra){ html+='<div class="extra">'+item.q.extra+'</div>'; }
+    item.opts.forEach((opt,oi)=>{
+      html+='<label><input type="radio" name="q'+n+'" value="'+oi+'" onclick="answerQuestion('+n+','+oi+')"> '+String.fromCharCode(65+oi)+'. '+opt.t+'</label>';
+    });
+    html+='<div class="explain hidden" id="exp'+n+'"></div>';
+    d.innerHTML=html;
+    box.appendChild(d);
+  });
+  document.getElementById('start').classList.add('hidden');
+  document.getElementById('result').classList.add('hidden');
+  document.getElementById('quiz').classList.remove('hidden');
+  window.scrollTo(0,0);
+}
+
+function answerQuestion(n, oi){
+  const item=order[n];
+  if(item.done) return;
+  item.done=true; item.chosen=item.opts[oi];
+  item.isRight = item.chosen.oi===item.q.a;
+  if(item.isRight) correct++;
+  answered++;
+  const box=document.getElementById('qbox'+n);
+  const labels=box.querySelectorAll('label');
+  labels.forEach((lab,li)=>{
+    const inp=lab.querySelector('input');
+    inp.disabled=true;
+    if(item.opts[li].oi===item.q.a){ lab.classList.add('correct-opt'); }
+    else if(li===oi){ lab.classList.add('wrong-opt'); }
+  });
+  const exp=document.getElementById('exp'+n);
+  exp.innerHTML=(item.isRight?'<span class="correct">✓ Correct</span>':'<span class="wrong">✗ Wrong</span> — the correct answer is <b>'+String.fromCharCode(65+item.opts.findIndex(o=>o.oi===item.q.a))+'. '+item.q.o[item.q.a]+'</b>')+'<br>'+item.q.e;
+  exp.classList.remove('hidden');
+  document.getElementById('progress').textContent='Answered: '+answered+' / '+TOTAL;
+  if(answered===TOTAL){ showReport(); }
+}
+
+function showReport(){
+  attempts++;
+  const name=document.getElementById('studentName').value.trim();
+  const cls=document.getElementById('studentClass').value.trim();
+  lastResult={name, class:cls, lesson: LESSON_ID, score:correct, total:TOTAL, attempts};
+  document.getElementById('scoreLine').textContent = name+' — Score: '+correct+' / '+TOTAL;
+  document.getElementById('copyLine').textContent = 'Score: '+correct+'/'+TOTAL+', correct: '+correct+'. Copy it and send it to your teacher.';
+  const rev=document.getElementById('review'); rev.innerHTML='';
+  order.forEach((item,n)=>{
+    const d=document.createElement('div'); d.className='review';
+    d.innerHTML='<p>'+(n+1)+'. ['+item.q.id+' · '+item.q.type+'] '+item.q.q+' — '+(item.isRight?'<span class="correct">✓ Correct</span>':'<span class="wrong">✗ Wrong</span>')+'</p>'
+      +'<p>Your answer: '+(item.chosen?item.chosen.t:'Not answered')+'</p>'
+      +'<p>Correct answer: '+item.q.o[item.q.a]+'</p>'
+      +'<p>'+item.q.e+'</p>';
+    rev.appendChild(d);
+  });
+  const ra=document.getElementById('retryArea');
+  if(attempts<2){ ra.innerHTML='<button class="secondary" onclick="startQuiz()">Retry once 再做一次</button>'; }
+  else { ra.innerHTML='<span>You have already retried once. 你已经重做过一次了。</span>'; }
+  document.getElementById('result').classList.remove('hidden');
+  window.scrollTo(0,0);
+}
+
+function copyScore(){
+  if(!lastResult) return;
+  const text = lastResult.name+' '+lastResult.class+' '+RESULT_LABEL+': '+lastResult.score+'/'+lastResult.total+', correct '+lastResult.score;
+  navigator.clipboard.writeText(text).then(()=>alert('Copied! 已复制。'));
+}
+
+</script>
+</body>
+</html>

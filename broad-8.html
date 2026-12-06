@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SAT Reading Practice — Passage 8: Natural Science | M2 Education</title>
+<style>
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;max-width:760px;margin:0 auto;padding:20px;line-height:1.5;color:#111}
+.brand{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#14532D;font-weight:700}
+h1{font-size:22px} h2{font-size:18px}
+button{padding:10px 18px;font-size:16px;cursor:pointer;border-radius:8px;border:1px solid #14532D;background:#14532D;color:#fff}
+button.secondary{background:#fff;color:#14532D}
+input{padding:8px;font-size:16px;width:100%;box-sizing:border-box;margin:6px 0 12px}
+.q{border:1px solid #ddd;border-radius:10px;padding:14px;margin:14px 0}
+.q p{margin:0 0 8px;font-weight:600}
+.q .skill{font-size:13px;color:#14532D;font-weight:700;margin-bottom:6px}
+.q .extra{border:1px solid #eee;border-radius:8px;padding:10px 12px;margin:10px 0;background:#fcfcfa;font-weight:400;line-height:1.6}
+.q .extra h3{font-size:15px;margin:0 0 6px}
+.q .extra table{border-collapse:collapse;margin:8px 0}
+.q .extra th,.q .extra td{border:1px solid #ccc;padding:6px 12px;text-align:left}
+label{display:block;padding:6px 0;cursor:pointer}
+label.correct-opt{background:#e8f5e9;border-radius:6px}
+label.wrong-opt{background:#fdecea;border-radius:6px}
+.correct{color:#14532D;font-weight:700} .wrong{color:#b91c1c;font-weight:700}
+.explain{margin-top:10px;padding:10px 12px;border-radius:8px;background:#f4f7f4;font-weight:400}
+.review{border-top:1px solid #ddd;padding:10px 0}
+.hidden{display:none}
+.passage{border:1px solid #ddd;border-radius:10px;padding:16px;margin:14px 0;background:#fafaf7;line-height:1.7}
+.passage h2{margin-top:0}
+.passage p{font-weight:400}
+#progress{font-weight:700;color:#14532D}
+.back{font-size:14px}
+.card{border:1px solid #ddd;border-radius:10px;padding:14px 16px;margin:14px 0}
+.card h2{margin:0 0 6px}
+.card ul{margin:6px 0 0;padding-left:20px}
+.card li{margin:4px 0}
+.card a{color:#14532D}
+</style>
+</head>
+<body>
+<p class="brand">M2 Education | Teacher Elise</p>
+<p class="back"><a href="index.html">&larr; Back to all practice 全部练习</a></p>
+<h1>SAT Reading Practice — Passage 8: Natural Science</h1>
+<p>Read the passage. Choose the best answer for each question. You get feedback right away, with an explanation for every question.</p>
+
+<div id="start">
+  <label>Name 姓名 <input id="studentName" placeholder="Your name"></label>
+  <label>Class 班级 <input id="studentClass" placeholder="Your class"></label>
+  <p>Questions: 5 &nbsp;·&nbsp; You get exactly one retry. &nbsp;·&nbsp; No login needed.</p>
+  <button onclick="startQuiz()">Start 开始做题</button>
+</div>
+
+<div id="quiz" class="hidden">
+<div class="passage">
+<h2>Passage 8 — Natural Science</h2>
+<p>The first confirmed discovery of a planet orbiting a star other than the Sun was made in 1995, and it was, by any reasonable standard, an unlikely world. The planet, later named 51 Pegasi b, circled its star once every four days and possessed a mass comparable to that of Jupiter. Its discoverers had not been looking for anything of the kind; conventional wisdom held that giant planets formed far from their stars, where ices could condense, and that a Jupiter-like world could not survive in the scorching inner region of a planetary system. The finding forced astronomers to rethink the mechanisms of planet formation almost from scratch.</p>
+<p>In the years since, more than five thousand exoplanets have been confirmed, and the methods used to find them have grown remarkably sensitive. The transit method detects the slight dimming of a star as a planet passes in front of it; the radial velocity method measures the tiny wobble a planet induces in its parent star. Each technique favors a different kind of planet, and astronomers are careful to correct for the biases these preferences introduce. A survey that finds many close-in giants, for instance, does not demonstrate that such planets are common in nature; it may reflect only that such planets are easiest to detect.</p>
+<p>Much of the current interest centers on planets that orbit in the &quot;habitable zone,&quot; the range of distances from a star   at   which   liquid   water   could   exist   on   a   planet&#x27;s   surface.   The   phrase   is   convenient   but   potentially misleading. A planet&#x27;s temperature depends not only on its distance but on its atmosphere, its reflectivity, and the greenhouse effect, among other factors. A world with a thick carbon dioxide atmosphere might be far too hot for liquid water even if it orbited within the nominal zone, while a planet with a strong greenhouse effect might remain warm well outside it.</p>
+<p>This caution has led some researchers to argue that the search for life should not be governed by the habitable-zone concept at all. They point to the possibility of subsurface oceans on moons in the outer solar system, where liquid water is maintained by tidal heating rather than sunlight, and note that life on Earth has proven far more adaptable than anyone expected a century ago. Others defend the concept as a useful first filter, a way of deciding which of thousands of candidates deserve the limited observing time available on the world&#x27;s largest telescopes.</p>
+<p>The discovery of an atmosphere containing oxygen or methane on a distant planet would be tantalizing but not conclusive, since either gas can be produced by non-biological processes. Establishing the presence of life will require a convergence of evidence that no single observation can provide. For now, the field is young enough that its most important findings may be the surprises: the worlds that no one expected, orbiting in ways that the theories of a generation ago would have declared impossible.</p>
+  </div>
+  <p id="progress">Answered: 0 / 5</p>
+  <div id="questions"></div>
+</div>
+
+<div id="result" class="hidden">
+  <h2 id="scoreLine"></h2>
+  <p id="copyLine"></p>
+  <button onclick="copyScore()">Copy score 复制成绩</button>
+  <span id="retryArea"></span>
+  <h2>Answer review 答案回顾</h2>
+  <div id="review"></div>
+</div>
+
+<script>
+const LESSON_ID = "SAT-Broad-P8";
+const RESULT_LABEL = "SAT Reading Broad Practice Passage 8";
+const TOTAL = 5;
+const QUESTIONS = [{"id": "Q36", "type": "Information and Ideas · Central Ideas and Details", "q": "Which choice best states the main idea of the passage?", "extra": null, "o": ["The search for exoplanets has confirmed that life exists elsewhere in the universe.", "Exoplanet research has revealed unexpected worlds and continues to refine ideas about habitability.", "The transit method is clearly superior to the radial velocity method.", "Most exoplanets discovered so far closely resemble Earth."], "a": 1, "e": "is correct because the passage moves from an unexpected first discovery to the growth of the field and ongoing debates about what habitability means. Choice A contradicts the final paragraph, which says life has not been established. Choice C is unsupported—the passage says only that methods favor different planets. Choice D is contradicted by the emphasis on close-in giants and by the discussion of detection bias."}, {"id": "Q37", "type": "Information and Ideas · Details", "q": "According to the passage, why was 51 Pegasi b surprising to astronomers?", "extra": null, "o": ["It was the first planet detected by the transit method.", "It was a Jupiter-like planet orbiting very close to its star.", "It had an atmosphere unusually rich in oxygen.", "It appeared to possess liquid water on its surface."], "a": 1, "e": "is correct; conventional wisdom held that giant planets form far from their stars, yet 51 Pegasi b was Jupiter-like and orbited in four days. Choice A is unsupported—the transit method is described later without being tied to this discovery. Choice C and Choice D attribute features to the planet that the passage never claims."}, {"id": "Q38", "type": "Information and Ideas · Inference", "q": "The passage suggests that the term &quot;habitable zone&quot; is", "extra": null, "o": ["useless and should be abandoned by astronomers.", "a convenient simplification that can mislead if taken literally.", "a precise measure of a planet&#x27;s surface temperature.", "applicable only to planets within our own solar system."], "a": 1, "e": "is correct. The passage calls the phrase &quot;convenient but potentially misleading&quot; and explains that atmosphere and greenhouse effects can place liquid water outside the nominal zone. Choice A is the position of some researchers, not the passage&#x27;s own verdict. Choice C is contradicted by the list of additional factors. Choice D is contradicted by the application of the concept to exoplanets."}, {"id": "Q39", "type": "Craft and Structure · Words in Context", "q": "As used in the passage, the word &quot;tantalizing&quot; most nearly means", "extra": null, "o": ["deeply disappointing.", "alluring but not conclusive.", "completely convincing.", "technically meaningless."], "a": 1, "e": "is correct. A finding that is &quot;tantalizing but not conclusive&quot; is attractive and suggestive without proving the case. Choice A is the opposite in tone. Choice C is explicitly contradicted by &quot;not conclusive.&quot; Choice D overstates the objection; the gas is meaningful but ambiguous."}, {"id": "Q40", "type": "Information and Ideas · Command of Evidence", "q": "Which quotation from the passage best supports the claim that detection methods influence which planets astronomers find?", "extra": null, "o": ["&quot;Each technique favors a different kind of planet, and astronomers are careful to correct for the biases these preferences introduce.&quot;", "&quot;more than five thousand exoplanets have been confirmed&quot;", "&quot;a planet&#x27;s temperature depends not only on its distance&quot;", "&quot;Establishing the presence of life will require a convergence of evidence&quot;"], "a": 0, "e": "is correct because it states directly that each technique favors certain planets and introduces biases. Choice B is a count of discoveries. Choice C concerns temperature factors. Choice D concerns the standard of evidence for life, none of which address detection bias."}];
+
+function shuffle(arr){for(let i=arr.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]];}return arr;}
+
+let order=[], attempts=0, answered=0, correct=0, lastResult=null;
+
+function startQuiz(){
+  const name=document.getElementById('studentName').value.trim();
+  const cls=document.getElementById('studentClass').value.trim();
+  if(!name||!cls){alert('Please fill in your name and class. 请先填姓名和班级。');return;}
+  order = shuffle(QUESTIONS.map(qq=>({q:qq, opts: shuffle(qq.o.map((t,oi)=>({t, oi}))), done:false, isRight:false, chosen:null})));
+  answered=0; correct=0;
+  document.getElementById('progress').textContent='Answered: 0 / '+TOTAL;
+  const box=document.getElementById('questions'); box.innerHTML='';
+  order.forEach((item,n)=>{
+    const d=document.createElement('div'); d.className='q'; d.id='qbox'+n;
+    let html='<p class="skill">'+item.q.id+' · '+item.q.type+'</p>';
+    html+='<p>'+(n+1)+'. '+item.q.q+'</p>';
+    if(item.q.extra){ html+='<div class="extra">'+item.q.extra+'</div>'; }
+    item.opts.forEach((opt,oi)=>{
+      html+='<label><input type="radio" name="q'+n+'" value="'+oi+'" onclick="answerQuestion('+n+','+oi+')"> '+String.fromCharCode(65+oi)+'. '+opt.t+'</label>';
+    });
+    html+='<div class="explain hidden" id="exp'+n+'"></div>';
+    d.innerHTML=html;
+    box.appendChild(d);
+  });
+  document.getElementById('start').classList.add('hidden');
+  document.getElementById('result').classList.add('hidden');
+  document.getElementById('quiz').classList.remove('hidden');
+  window.scrollTo(0,0);
+}
+
+function answerQuestion(n, oi){
+  const item=order[n];
+  if(item.done) return;
+  item.done=true; item.chosen=item.opts[oi];
+  item.isRight = item.chosen.oi===item.q.a;
+  if(item.isRight) correct++;
+  answered++;
+  const box=document.getElementById('qbox'+n);
+  const labels=box.querySelectorAll('label');
+  labels.forEach((lab,li)=>{
+    const inp=lab.querySelector('input');
+    inp.disabled=true;
+    if(item.opts[li].oi===item.q.a){ lab.classList.add('correct-opt'); }
+    else if(li===oi){ lab.classList.add('wrong-opt'); }
+  });
+  const exp=document.getElementById('exp'+n);
+  exp.innerHTML=(item.isRight?'<span class="correct">✓ Correct</span>':'<span class="wrong">✗ Wrong</span> — the correct answer is <b>'+String.fromCharCode(65+item.opts.findIndex(o=>o.oi===item.q.a))+'. '+item.q.o[item.q.a]+'</b>')+'<br>'+item.q.e;
+  exp.classList.remove('hidden');
+  document.getElementById('progress').textContent='Answered: '+answered+' / '+TOTAL;
+  if(answered===TOTAL){ showReport(); }
+}
+
+function showReport(){
+  attempts++;
+  const name=document.getElementById('studentName').value.trim();
+  const cls=document.getElementById('studentClass').value.trim();
+  lastResult={name, class:cls, lesson: LESSON_ID, score:correct, total:TOTAL, attempts};
+  document.getElementById('scoreLine').textContent = name+' — Score: '+correct+' / '+TOTAL;
+  document.getElementById('copyLine').textContent = 'Score: '+correct+'/'+TOTAL+', correct: '+correct+'. Copy it and send it to your teacher.';
+  const rev=document.getElementById('review'); rev.innerHTML='';
+  order.forEach((item,n)=>{
+    const d=document.createElement('div'); d.className='review';
+    d.innerHTML='<p>'+(n+1)+'. ['+item.q.id+' · '+item.q.type+'] '+item.q.q+' — '+(item.isRight?'<span class="correct">✓ Correct</span>':'<span class="wrong">✗ Wrong</span>')+'</p>'
+      +'<p>Your answer: '+(item.chosen?item.chosen.t:'Not answered')+'</p>'
+      +'<p>Correct answer: '+item.q.o[item.q.a]+'</p>'
+      +'<p>'+item.q.e+'</p>';
+    rev.appendChild(d);
+  });
+  const ra=document.getElementById('retryArea');
+  if(attempts<2){ ra.innerHTML='<button class="secondary" onclick="startQuiz()">Retry once 再做一次</button>'; }
+  else { ra.innerHTML='<span>You have already retried once. 你已经重做过一次了。</span>'; }
+  document.getElementById('result').classList.remove('hidden');
+  window.scrollTo(0,0);
+}
+
+function copyScore(){
+  if(!lastResult) return;
+  const text = lastResult.name+' '+lastResult.class+' '+RESULT_LABEL+': '+lastResult.score+'/'+lastResult.total+', correct '+lastResult.score;
+  navigator.clipboard.writeText(text).then(()=>alert('Copied! 已复制。'));
+}
+
+</script>
+</body>
+</html>

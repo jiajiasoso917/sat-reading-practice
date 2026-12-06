@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SAT Reading Practice — Passage 10: Social Issues | M2 Education</title>
+<style>
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;max-width:760px;margin:0 auto;padding:20px;line-height:1.5;color:#111}
+.brand{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#14532D;font-weight:700}
+h1{font-size:22px} h2{font-size:18px}
+button{padding:10px 18px;font-size:16px;cursor:pointer;border-radius:8px;border:1px solid #14532D;background:#14532D;color:#fff}
+button.secondary{background:#fff;color:#14532D}
+input{padding:8px;font-size:16px;width:100%;box-sizing:border-box;margin:6px 0 12px}
+.q{border:1px solid #ddd;border-radius:10px;padding:14px;margin:14px 0}
+.q p{margin:0 0 8px;font-weight:600}
+.q .skill{font-size:13px;color:#14532D;font-weight:700;margin-bottom:6px}
+.q .extra{border:1px solid #eee;border-radius:8px;padding:10px 12px;margin:10px 0;background:#fcfcfa;font-weight:400;line-height:1.6}
+.q .extra h3{font-size:15px;margin:0 0 6px}
+.q .extra table{border-collapse:collapse;margin:8px 0}
+.q .extra th,.q .extra td{border:1px solid #ccc;padding:6px 12px;text-align:left}
+label{display:block;padding:6px 0;cursor:pointer}
+label.correct-opt{background:#e8f5e9;border-radius:6px}
+label.wrong-opt{background:#fdecea;border-radius:6px}
+.correct{color:#14532D;font-weight:700} .wrong{color:#b91c1c;font-weight:700}
+.explain{margin-top:10px;padding:10px 12px;border-radius:8px;background:#f4f7f4;font-weight:400}
+.review{border-top:1px solid #ddd;padding:10px 0}
+.hidden{display:none}
+.passage{border:1px solid #ddd;border-radius:10px;padding:16px;margin:14px 0;background:#fafaf7;line-height:1.7}
+.passage h2{margin-top:0}
+.passage p{font-weight:400}
+#progress{font-weight:700;color:#14532D}
+.back{font-size:14px}
+.card{border:1px solid #ddd;border-radius:10px;padding:14px 16px;margin:14px 0}
+.card h2{margin:0 0 6px}
+.card ul{margin:6px 0 0;padding-left:20px}
+.card li{margin:4px 0}
+.card a{color:#14532D}
+</style>
+</head>
+<body>
+<p class="brand">M2 Education | Teacher Elise</p>
+<p class="back"><a href="index.html">&larr; Back to all practice 全部练习</a></p>
+<h1>SAT Reading Practice — Passage 10: Social Issues</h1>
+<p>Read the passage. Choose the best answer for each question. You get feedback right away, with an explanation for every question.</p>
+
+<div id="start">
+  <label>Name 姓名 <input id="studentName" placeholder="Your name"></label>
+  <label>Class 班级 <input id="studentClass" placeholder="Your class"></label>
+  <p>Questions: 5 &nbsp;·&nbsp; You get exactly one retry. &nbsp;·&nbsp; No login needed.</p>
+  <button onclick="startQuiz()">Start 开始做题</button>
+</div>
+
+<div id="quiz" class="hidden">
+<div class="passage">
+<h2>Passage 10 — Social Issues</h2>
+<p>In the span of a single decade, the smartphone went from a rarity in American classrooms to a near-universal presence, and then, in many districts, to a prohibited one. Schools that had once tolerated the devices began to ban them outright, citing disruption, cheating, and declining attention. The bans were often defended in the language of public health: just as schools had once banned smoking on campus, they now had a duty to restrict a technology that administrators believed was harming students&#x27; ability to learn.</p>
+<p>Supporters   of   the   bans   point   to   a   growing   body   of   research   linking   heavy   smartphone   use   to   anxiety, depression, and poorer sleep among adolescents. They argue that the effects are not merely individual: a classroom in which many students are checking their phones is a classroom in which sustained discussion is nearly impossible. Teachers report that the mere presence of a device on a desk can diminish a student&#x27;s engagement, even when the student is not using it—a phenomenon some researchers have called the &quot;mere presence&quot; effect. From this perspective, a ban is a relatively simple intervention with a potentially large payoff.</p>
+<p>Opponents raise several objections. The first is practical: bans are difficult to enforce, and students often find ways around them. The second is educational: smartphones can be used as learning tools, and a blanket prohibition may deprive students of legitimate resources. The third, and perhaps the most interesting, is that the research linking phones to harm is largely correlational. Teenagers who are anxious or depressed may be more likely to use their phones heavily, rather than the reverse. Studies that follow the same students over time suggest that the relationship is more complicated than the headlines imply, and that the effects of phone use may depend heavily on what the use consists of: passive scrolling and social comparison appear more harmful than active communication or creative activity.</p>
+<p>Some researchers have proposed a middle path. Rather than banning devices entirely, they suggest teaching students to manage their use—the same approach that schools take with nutrition and exercise. Schools that have   adopted   such   programs   report   mixed   but   occasionally   promising   results.   The   challenge,   as   one administrator put it, is that &quot;we are asking teenagers to exercise self-control with a device designed by thousands of engineers to defeat it.&quot;</p>
+<p>The debate is unlikely to be settled by a single study, in part because the technology itself keeps changing. What is clear is that the question is no longer whether smartphones belong in schools, but what kind of relationship schools should teach students to have with them. That is a harder question than a ban, but it may be a more useful one.</p>
+  </div>
+  <p id="progress">Answered: 0 / 5</p>
+  <div id="questions"></div>
+</div>
+
+<div id="result" class="hidden">
+  <h2 id="scoreLine"></h2>
+  <p id="copyLine"></p>
+  <button onclick="copyScore()">Copy score 复制成绩</button>
+  <span id="retryArea"></span>
+  <h2>Answer review 答案回顾</h2>
+  <div id="review"></div>
+</div>
+
+<script>
+const LESSON_ID = "SAT-Broad-P10";
+const RESULT_LABEL = "SAT Reading Broad Practice Passage 10";
+const TOTAL = 5;
+const QUESTIONS = [{"id": "Q46", "type": "Information and Ideas · Central Ideas and Details", "q": "Which choice best states the main idea of the passage?", "extra": null, "o": ["Smartphones have been proven to cause depression among teenagers.", "Schools are debating how to respond to smartphones, and the research suggests a problem more complex than a simple ban addresses.", "Most schools have successfully eliminated smartphone use among their students.", "Smartphones are valuable educational tools that should be used more widely in classrooms."], "a": 1, "e": "is correct because the passage surveys the case for bans, the objections to them, and the conclusion that the real question is what relationship schools should teach. Choice A contradicts the passage&#x27;s point that the research is largely correlational. Choice C is contradicted by the difficulty of enforcement. Choice D represents only the opponents&#x27; educational objection, not the passage&#x27;s overall argument."}, {"id": "Q47", "type": "Information and Ideas · Details", "q": "According to the passage, what does the &quot;mere presence&quot; effect describe?", "extra": null, "o": ["The tendency of students to share phones with their friends", "Reduced engagement caused by a phone being visible, even when it is not used", "The improvement in attention that follows a school-wide ban", "The anxiety students feel when they forget a phone at home"], "a": 1, "e": "is correct; the passage defines it as diminished engagement &quot;even when the student is not using it.&quot; Choice A, Choice C, and Choice D describe phenomena the passage does not connect to this term."}, {"id": "Q48", "type": "Information and Ideas · Inference", "q": "The passage suggests that the correlation between smartphone use and adolescent distress", "extra": null, "o": ["proves that phones cause psychological harm.", "may reflect students using phones to cope with problems that already exist.", "has been shown to be entirely false.", "affects only students in urban schools."], "a": 1, "e": "is correct because the passage raises the possibility that &quot;teenagers who are anxious or depressed may be more likely to use their phones heavily, rather than the reverse.&quot; Choice A is the causal claim the passage questions. Choice C is too strong—the correlation is described as complicated, not false. Choice D introduces a geographic distinction absent from the text."}, {"id": "Q49", "type": "Craft and Structure · Words in Context", "q": "As used in the passage, the word &quot;blanket&quot; most nearly means", "extra": null, "o": ["warm and comforting.", "comprehensive and indiscriminate.", "secretly applied.", "temporary."], "a": 1, "e": "is correct. A &quot;blanket prohibition&quot; is one that applies broadly to all cases without distinction. Choice A is the literal sense of a covering, irrelevant here. Choice C and Choice D mischaracterize a ban described as broad and, in context, persistent."}, {"id": "Q50", "type": "Information and Ideas · Command of Evidence", "q": "Which quotation from the passage best supports the claim that the effects of phone use depend on how the phone is used?", "extra": null, "o": ["&quot;a classroom in which many students are checking their phones is a classroom in which sustained discussion is nearly impossible&quot;", "&quot;bans are difficult to enforce, and students often find ways around them&quot;", "&quot;passive scrolling and social comparison appear more harmful than active communication or creative activity&quot;", "&quot;we are asking teenagers to exercise self-control with a device designed by thousands of engineers to defeat it&quot;"], "a": 2, "e": "is correct because it directly contrasts passive scrolling and social comparison with active communication and creative activity. Choice A describes disruption generally. Choice B concerns enforcement. Choice D concerns self-control and design, not different types of use."}];
+
+function shuffle(arr){for(let i=arr.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]];}return arr;}
+
+let order=[], attempts=0, answered=0, correct=0, lastResult=null;
+
+function startQuiz(){
+  const name=document.getElementById('studentName').value.trim();
+  const cls=document.getElementById('studentClass').value.trim();
+  if(!name||!cls){alert('Please fill in your name and class. 请先填姓名和班级。');return;}
+  order = shuffle(QUESTIONS.map(qq=>({q:qq, opts: shuffle(qq.o.map((t,oi)=>({t, oi}))), done:false, isRight:false, chosen:null})));
+  answered=0; correct=0;
+  document.getElementById('progress').textContent='Answered: 0 / '+TOTAL;
+  const box=document.getElementById('questions'); box.innerHTML='';
+  order.forEach((item,n)=>{
+    const d=document.createElement('div'); d.className='q'; d.id='qbox'+n;
+    let html='<p class="skill">'+item.q.id+' · '+item.q.type+'</p>';
+    html+='<p>'+(n+1)+'. '+item.q.q+'</p>';
+    if(item.q.extra){ html+='<div class="extra">'+item.q.extra+'</div>'; }
+    item.opts.forEach((opt,oi)=>{
+      html+='<label><input type="radio" name="q'+n+'" value="'+oi+'" onclick="answerQuestion('+n+','+oi+')"> '+String.fromCharCode(65+oi)+'. '+opt.t+'</label>';
+    });
+    html+='<div class="explain hidden" id="exp'+n+'"></div>';
+    d.innerHTML=html;
+    box.appendChild(d);
+  });
+  document.getElementById('start').classList.add('hidden');
+  document.getElementById('result').classList.add('hidden');
+  document.getElementById('quiz').classList.remove('hidden');
+  window.scrollTo(0,0);
+}
+
+function answerQuestion(n, oi){
+  const item=order[n];
+  if(item.done) return;
+  item.done=true; item.chosen=item.opts[oi];
+  item.isRight = item.chosen.oi===item.q.a;
+  if(item.isRight) correct++;
+  answered++;
+  const box=document.getElementById('qbox'+n);
+  const labels=box.querySelectorAll('label');
+  labels.forEach((lab,li)=>{
+    const inp=lab.querySelector('input');
+    inp.disabled=true;
+    if(item.opts[li].oi===item.q.a){ lab.classList.add('correct-opt'); }
+    else if(li===oi){ lab.classList.add('wrong-opt'); }
+  });
+  const exp=document.getElementById('exp'+n);
+  exp.innerHTML=(item.isRight?'<span class="correct">✓ Correct</span>':'<span class="wrong">✗ Wrong</span> — the correct answer is <b>'+String.fromCharCode(65+item.opts.findIndex(o=>o.oi===item.q.a))+'. '+item.q.o[item.q.a]+'</b>')+'<br>'+item.q.e;
+  exp.classList.remove('hidden');
+  document.getElementById('progress').textContent='Answered: '+answered+' / '+TOTAL;
+  if(answered===TOTAL){ showReport(); }
+}
+
+function showReport(){
+  attempts++;
+  const name=document.getElementById('studentName').value.trim();
+  const cls=document.getElementById('studentClass').value.trim();
+  lastResult={name, class:cls, lesson: LESSON_ID, score:correct, total:TOTAL, attempts};
+  document.getElementById('scoreLine').textContent = name+' — Score: '+correct+' / '+TOTAL;
+  document.getElementById('copyLine').textContent = 'Score: '+correct+'/'+TOTAL+', correct: '+correct+'. Copy it and send it to your teacher.';
+  const rev=document.getElementById('review'); rev.innerHTML='';
+  order.forEach((item,n)=>{
+    const d=document.createElement('div'); d.className='review';
+    d.innerHTML='<p>'+(n+1)+'. ['+item.q.id+' · '+item.q.type+'] '+item.q.q+' — '+(item.isRight?'<span class="correct">✓ Correct</span>':'<span class="wrong">✗ Wrong</span>')+'</p>'
+      +'<p>Your answer: '+(item.chosen?item.chosen.t:'Not answered')+'</p>'
+      +'<p>Correct answer: '+item.q.o[item.q.a]+'</p>'
+      +'<p>'+item.q.e+'</p>';
+    rev.appendChild(d);
+  });
+  const ra=document.getElementById('retryArea');
+  if(attempts<2){ ra.innerHTML='<button class="secondary" onclick="startQuiz()">Retry once 再做一次</button>'; }
+  else { ra.innerHTML='<span>You have already retried once. 你已经重做过一次了。</span>'; }
+  document.getElementById('result').classList.remove('hidden');
+  window.scrollTo(0,0);
+}
+
+function copyScore(){
+  if(!lastResult) return;
+  const text = lastResult.name+' '+lastResult.class+' '+RESULT_LABEL+': '+lastResult.score+'/'+lastResult.total+', correct '+lastResult.score;
+  navigator.clipboard.writeText(text).then(()=>alert('Copied! 已复制。'));
+}
+
+</script>
+</body>
+</html>

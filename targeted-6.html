@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SAT Targeted Practice — Rhetorical Synthesis | M2 Education</title>
+<style>
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;max-width:760px;margin:0 auto;padding:20px;line-height:1.5;color:#111}
+.brand{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#14532D;font-weight:700}
+h1{font-size:22px} h2{font-size:18px}
+button{padding:10px 18px;font-size:16px;cursor:pointer;border-radius:8px;border:1px solid #14532D;background:#14532D;color:#fff}
+button.secondary{background:#fff;color:#14532D}
+input{padding:8px;font-size:16px;width:100%;box-sizing:border-box;margin:6px 0 12px}
+.q{border:1px solid #ddd;border-radius:10px;padding:14px;margin:14px 0}
+.q p{margin:0 0 8px;font-weight:600}
+.q .skill{font-size:13px;color:#14532D;font-weight:700;margin-bottom:6px}
+.q .extra{border:1px solid #eee;border-radius:8px;padding:10px 12px;margin:10px 0;background:#fcfcfa;font-weight:400;line-height:1.6}
+.q .extra h3{font-size:15px;margin:0 0 6px}
+.q .extra table{border-collapse:collapse;margin:8px 0}
+.q .extra th,.q .extra td{border:1px solid #ccc;padding:6px 12px;text-align:left}
+label{display:block;padding:6px 0;cursor:pointer}
+label.correct-opt{background:#e8f5e9;border-radius:6px}
+label.wrong-opt{background:#fdecea;border-radius:6px}
+.correct{color:#14532D;font-weight:700} .wrong{color:#b91c1c;font-weight:700}
+.explain{margin-top:10px;padding:10px 12px;border-radius:8px;background:#f4f7f4;font-weight:400}
+.review{border-top:1px solid #ddd;padding:10px 0}
+.hidden{display:none}
+.passage{border:1px solid #ddd;border-radius:10px;padding:16px;margin:14px 0;background:#fafaf7;line-height:1.7}
+.passage h2{margin-top:0}
+.passage p{font-weight:400}
+#progress{font-weight:700;color:#14532D}
+.back{font-size:14px}
+.card{border:1px solid #ddd;border-radius:10px;padding:14px 16px;margin:14px 0}
+.card h2{margin:0 0 6px}
+.card ul{margin:6px 0 0;padding-left:20px}
+.card li{margin:4px 0}
+.card a{color:#14532D}
+</style>
+</head>
+<body>
+<p class="brand">M2 Education | Teacher Elise</p>
+<p class="back"><a href="index.html">&larr; Back to all practice 全部练习</a></p>
+<h1>SAT Targeted Practice — Rhetorical Synthesis</h1>
+<p>Choose the best answer for each question. You get feedback right away, with an explanation for every question.</p>
+
+<div id="start">
+  <label>Name 姓名 <input id="studentName" placeholder="Your name"></label>
+  <label>Class 班级 <input id="studentClass" placeholder="Your class"></label>
+  <p>Questions: 5 &nbsp;·&nbsp; You get exactly one retry. &nbsp;·&nbsp; No login needed.</p>
+  <button onclick="startQuiz()">Start 开始做题</button>
+</div>
+
+<div id="quiz" class="hidden">
+  <p id="progress">Answered: 0 / 5</p>
+  <div id="questions"></div>
+</div>
+
+<div id="result" class="hidden">
+  <h2 id="scoreLine"></h2>
+  <p id="copyLine"></p>
+  <button onclick="copyScore()">Copy score 复制成绩</button>
+  <span id="retryArea"></span>
+  <h2>Answer review 答案回顾</h2>
+  <div id="review"></div>
+</div>
+
+<script>
+const LESSON_ID = "SAT-Targeted-G6";
+const RESULT_LABEL = "SAT Targeted Practice Group 6";
+const TOTAL = 5;
+const QUESTIONS = [{"id": "Q26", "type": "RHETORICAL SYNTHESIS", "q": "Which choice best uses the notes to achieve the stated goal?", "extra": "<h3>Student&rsquo;s notes</h3><p>&mdash; Dr. Lena Ortiz developed a low-cost water filter in 2015.<br>&mdash; Her filter has been distributed to 30 villages.<br>&mdash; She holds a patent and a degree in chemical engineering.<br>&mdash; She now advises the government on water policy.</p><p><b>Goal:</b> A student is writing a brief introduction to Dr. Ortiz for a science newsletter.</p>", "o": ["Dr. Ortiz advises the government on water policy.", "Dr. Ortiz, a chemical engineer, invented an affordable water filter that now serves 30 villages and informs national policy.", "Thirty villages received water filters in 2015.", "Dr. Ortiz has a patent and a degree, and the government has advisers."], "a": 1, "e": "B is correct because it combines her training, her invention, its impact, and her advisory role into a concise introduction. A uses only a single note. C captures only the filter&#x27;s distribution and misstates the year. D lists disjointed facts without presenting a coherent introduction."}, {"id": "Q27", "type": "RHETORICAL SYNTHESIS", "q": "Which choice best uses the notes to achieve the stated goal?", "extra": "<h3>Student&rsquo;s notes</h3><p>&mdash; Students who eat lunch longer report feeling less rushed.<br>&mdash; The current lunch period is 25 minutes.<br>&mdash; Teachers note fewer behavior problems after longer breaks.<br>&mdash; Some worry that extending lunch shortens class time.</p><p><b>Goal:</b> A student is writing to the principal to argue for a longer lunch period.</p>", "o": ["The current lunch period is only 25 minutes long.", "Students feel rushed, but teachers have not noticed any change in behavior.", "A longer lunch would reduce students&#x27; stress and improve behavior, benefits that outweigh concerns about lost class time.", "Extending lunch would shorten class time, which the principal should avoid."], "a": 2, "e": "C is correct because it uses the well-being and behavior notes to support the argument while acknowledging the opposing concern. A only states a fact and makes no argument. B contradicts the note that teachers report fewer behavior problems. D presents only the objection and argues against the goal."}, {"id": "Q28", "type": "RHETORICAL SYNTHESIS", "q": "Which choice best uses the notes to achieve the stated goal?", "extra": "<h3>Student&rsquo;s notes</h3><p>&mdash; The Harlem Renaissance peaked in the 1920s.<br>&mdash; It celebrated African American art, music, and literature.<br>&mdash; The Great Migration brought many Black Americans north.<br>&mdash; Key figures include Langston Hughes and Duke Ellington.</p><p><b>Goal:</b> A student is writing a short explanation of the Harlem Renaissance for classmates.</p>", "o": ["Langston Hughes and Duke Ellington were important figures.", "The Harlem Renaissance was a 1920s flowering of African American art and literature, fueled by the Great Migration and led by figures such as Hughes and Ellington.", "The Great Migration happened before the 1920s.", "Music and art were popular in the 1920s."], "a": 1, "e": "B is correct because it weaves together the period, its cultural focus, the migration that fed it, and key figures into a clear explanation. A and C each use only a single note. D is vague and omits the essential context."}, {"id": "Q29", "type": "RHETORICAL SYNTHESIS", "q": "Which choice best uses the notes to achieve the stated goal?", "extra": "<h3>Student&rsquo;s notes</h3><p>&mdash; The novel is set in coastal Maine.<br>&mdash; It follows a lighthouse keeper's daughter.<br>&mdash; Its themes include isolation and resilience.<br>&mdash; It won a national book award.</p><p><b>Goal:</b> A student is recommending the novel to a book club.</p>", "o": ["The novel won an award.", "It is set in Maine and features a lighthouse.", "Set on the Maine coast, this award-winning novel follows a lighthouse keeper&#x27;s daughter and explores themes of isolation and resilience.", "The book is about a daughter and her father."], "a": 2, "e": "C is correct because it combines the setting, plot, themes, and award into a persuasive recommendation suited to a book club. A and B use only isolated details. D introduces an unsupported detail about a father."}, {"id": "Q30", "type": "RHETORICAL SYNTHESIS", "q": "Which choice best uses the notes to achieve the stated goal?", "extra": "<h3>Student&rsquo;s notes</h3><p>&mdash; The town installed solar panels on three public buildings.<br>&mdash; The panels reduced the buildings' energy bills by 30%.<br>&mdash; A grant funded half the cost.<br>&mdash; The town plans to expand the program.</p><p><b>Goal:</b> A student is writing a summary of the initiative for a local blog.</p>", "o": ["The town plans to expand its solar program.", "With grant funding, the town installed solar panels on three public buildings, cutting energy bills by 30% and planning further expansion.", "Solar panels cost money but save energy.", "Three buildings received a grant."], "a": 1, "e": "B is correct because it integrates the funding, installation, measurable savings, and future plans into an informative summary. A is too narrow. C is vague and unsupported. D misstates the notes by implying the buildings, rather than the project, received the grant.\n\n## Answer Key\n1 B; 2 C; 3 A; 4 D; 5 B; 6 B; 7 C; 8 B; 9 A; 10 B; 11 B; 12 C; 13 D; 14 C; 15 D; 16 B; 17 C; 18 B; 19 C; 20 B; 21 B; 22 C; 23 B; 24 C; 25 B; 26 B; 27 C; 28 B; 29 C; 30 B."}];
+
+function shuffle(arr){for(let i=arr.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]];}return arr;}
+
+let order=[], attempts=0, answered=0, correct=0, lastResult=null;
+
+function startQuiz(){
+  const name=document.getElementById('studentName').value.trim();
+  const cls=document.getElementById('studentClass').value.trim();
+  if(!name||!cls){alert('Please fill in your name and class. 请先填姓名和班级。');return;}
+  order = shuffle(QUESTIONS.map(qq=>({q:qq, opts: shuffle(qq.o.map((t,oi)=>({t, oi}))), done:false, isRight:false, chosen:null})));
+  answered=0; correct=0;
+  document.getElementById('progress').textContent='Answered: 0 / '+TOTAL;
+  const box=document.getElementById('questions'); box.innerHTML='';
+  order.forEach((item,n)=>{
+    const d=document.createElement('div'); d.className='q'; d.id='qbox'+n;
+    let html='<p class="skill">'+item.q.id+' · '+item.q.type+'</p>';
+    html+='<p>'+(n+1)+'. '+item.q.q+'</p>';
+    if(item.q.extra){ html+='<div class="extra">'+item.q.extra+'</div>'; }
+    item.opts.forEach((opt,oi)=>{
+      html+='<label><input type="radio" name="q'+n+'" value="'+oi+'" onclick="answerQuestion('+n+','+oi+')"> '+String.fromCharCode(65+oi)+'. '+opt.t+'</label>';
+    });
+    html+='<div class="explain hidden" id="exp'+n+'"></div>';
+    d.innerHTML=html;
+    box.appendChild(d);
+  });
+  document.getElementById('start').classList.add('hidden');
+  document.getElementById('result').classList.add('hidden');
+  document.getElementById('quiz').classList.remove('hidden');
+  window.scrollTo(0,0);
+}
+
+function answerQuestion(n, oi){
+  const item=order[n];
+  if(item.done) return;
+  item.done=true; item.chosen=item.opts[oi];
+  item.isRight = item.chosen.oi===item.q.a;
+  if(item.isRight) correct++;
+  answered++;
+  const box=document.getElementById('qbox'+n);
+  const labels=box.querySelectorAll('label');
+  labels.forEach((lab,li)=>{
+    const inp=lab.querySelector('input');
+    inp.disabled=true;
+    if(item.opts[li].oi===item.q.a){ lab.classList.add('correct-opt'); }
+    else if(li===oi){ lab.classList.add('wrong-opt'); }
+  });
+  const exp=document.getElementById('exp'+n);
+  exp.innerHTML=(item.isRight?'<span class="correct">✓ Correct</span>':'<span class="wrong">✗ Wrong</span> — the correct answer is <b>'+String.fromCharCode(65+item.opts.findIndex(o=>o.oi===item.q.a))+'. '+item.q.o[item.q.a]+'</b>')+'<br>'+item.q.e;
+  exp.classList.remove('hidden');
+  document.getElementById('progress').textContent='Answered: '+answered+' / '+TOTAL;
+  if(answered===TOTAL){ showReport(); }
+}
+
+function showReport(){
+  attempts++;
+  const name=document.getElementById('studentName').value.trim();
+  const cls=document.getElementById('studentClass').value.trim();
+  lastResult={name, class:cls, lesson: LESSON_ID, score:correct, total:TOTAL, attempts};
+  document.getElementById('scoreLine').textContent = name+' — Score: '+correct+' / '+TOTAL;
+  document.getElementById('copyLine').textContent = 'Score: '+correct+'/'+TOTAL+', correct: '+correct+'. Copy it and send it to your teacher.';
+  const rev=document.getElementById('review'); rev.innerHTML='';
+  order.forEach((item,n)=>{
+    const d=document.createElement('div'); d.className='review';
+    d.innerHTML='<p>'+(n+1)+'. ['+item.q.id+' · '+item.q.type+'] '+item.q.q+' — '+(item.isRight?'<span class="correct">✓ Correct</span>':'<span class="wrong">✗ Wrong</span>')+'</p>'
+      +'<p>Your answer: '+(item.chosen?item.chosen.t:'Not answered')+'</p>'
+      +'<p>Correct answer: '+item.q.o[item.q.a]+'</p>'
+      +'<p>'+item.q.e+'</p>';
+    rev.appendChild(d);
+  });
+  const ra=document.getElementById('retryArea');
+  if(attempts<2){ ra.innerHTML='<button class="secondary" onclick="startQuiz()">Retry once 再做一次</button>'; }
+  else { ra.innerHTML='<span>You have already retried once. 你已经重做过一次了。</span>'; }
+  document.getElementById('result').classList.remove('hidden');
+  window.scrollTo(0,0);
+}
+
+function copyScore(){
+  if(!lastResult) return;
+  const text = lastResult.name+' '+lastResult.class+' '+RESULT_LABEL+': '+lastResult.score+'/'+lastResult.total+', correct '+lastResult.score;
+  navigator.clipboard.writeText(text).then(()=>alert('Copied! 已复制。'));
+}
+
+</script>
+</body>
+</html>

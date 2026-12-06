@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SAT Reading Practice — Passage 6: History | M2 Education</title>
+<style>
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;max-width:760px;margin:0 auto;padding:20px;line-height:1.5;color:#111}
+.brand{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#14532D;font-weight:700}
+h1{font-size:22px} h2{font-size:18px}
+button{padding:10px 18px;font-size:16px;cursor:pointer;border-radius:8px;border:1px solid #14532D;background:#14532D;color:#fff}
+button.secondary{background:#fff;color:#14532D}
+input{padding:8px;font-size:16px;width:100%;box-sizing:border-box;margin:6px 0 12px}
+.q{border:1px solid #ddd;border-radius:10px;padding:14px;margin:14px 0}
+.q p{margin:0 0 8px;font-weight:600}
+.q .skill{font-size:13px;color:#14532D;font-weight:700;margin-bottom:6px}
+.q .extra{border:1px solid #eee;border-radius:8px;padding:10px 12px;margin:10px 0;background:#fcfcfa;font-weight:400;line-height:1.6}
+.q .extra h3{font-size:15px;margin:0 0 6px}
+.q .extra table{border-collapse:collapse;margin:8px 0}
+.q .extra th,.q .extra td{border:1px solid #ccc;padding:6px 12px;text-align:left}
+label{display:block;padding:6px 0;cursor:pointer}
+label.correct-opt{background:#e8f5e9;border-radius:6px}
+label.wrong-opt{background:#fdecea;border-radius:6px}
+.correct{color:#14532D;font-weight:700} .wrong{color:#b91c1c;font-weight:700}
+.explain{margin-top:10px;padding:10px 12px;border-radius:8px;background:#f4f7f4;font-weight:400}
+.review{border-top:1px solid #ddd;padding:10px 0}
+.hidden{display:none}
+.passage{border:1px solid #ddd;border-radius:10px;padding:16px;margin:14px 0;background:#fafaf7;line-height:1.7}
+.passage h2{margin-top:0}
+.passage p{font-weight:400}
+#progress{font-weight:700;color:#14532D}
+.back{font-size:14px}
+.card{border:1px solid #ddd;border-radius:10px;padding:14px 16px;margin:14px 0}
+.card h2{margin:0 0 6px}
+.card ul{margin:6px 0 0;padding-left:20px}
+.card li{margin:4px 0}
+.card a{color:#14532D}
+</style>
+</head>
+<body>
+<p class="brand">M2 Education | Teacher Elise</p>
+<p class="back"><a href="index.html">&larr; Back to all practice 全部练习</a></p>
+<h1>SAT Reading Practice — Passage 6: History</h1>
+<p>Read the passage. Choose the best answer for each question. You get feedback right away, with an explanation for every question.</p>
+
+<div id="start">
+  <label>Name 姓名 <input id="studentName" placeholder="Your name"></label>
+  <label>Class 班级 <input id="studentClass" placeholder="Your class"></label>
+  <p>Questions: 5 &nbsp;·&nbsp; You get exactly one retry. &nbsp;·&nbsp; No login needed.</p>
+  <button onclick="startQuiz()">Start 开始做题</button>
+</div>
+
+<div id="quiz" class="hidden">
+<div class="passage">
+<h2>Passage 6 — History</h2>
+<p>Until the middle of the nineteenth century, time in the United States was a local matter. Each town set its clocks by the sun, so that noon in one community might be several minutes later than noon in the next. For a population that lived and worked within a few miles of home, this arrangement was unremarkable. Clocks were rare outside factories and churches, and the rhythm of the day was governed less by the hour than by the task: the milking, the milling, the ringing of a bell.</p>
+<p>The coming of the railroad made this system untenable. A traveler moving east or west passed through dozens of local times in the course of a journey, and a timetable that attempted to accommodate them all became a document of bewildering complexity. More seriously, the lack of a common standard created genuine danger: two trains running on a single track could each believe itself on schedule. By the 1870s, railroad companies had begun to adopt a handful of standard times, and in 1883 they agreed upon a system of four zones spanning the continent. The transition was not smooth. Many towns resisted, and some refused for years to reset their clocks. In a number of cities, the change provoked open protest: workers who had been paid by the hour discovered that the   new   standard   shortened   their   working   day   without   reducing   their   wages,   while   others   found   that   it lengthened the day without increasing pay. Clergymen objected on the grounds that the new noon did not correspond  to  the  sun&#x27;s  highest  point,  and  one  prominent  astronomer  declared  that  the  railroads  had  no authority to alter the time ordained by nature.</p>
+<p>What is striking about these objections is how quickly they faded. Within a generation, standard time had become so thoroughly naturalized that Americans ceased to think of it as a convention at all. Historians of everyday life have argued that this acceptance marked a profound shift in the texture of experience: time was no longer something observed but something kept, measured by an impersonal authority and broken into units that could be bought and sold. The factory whistle and the timetable replaced the church bell as the arbiters of the day.</p>
+<p>Not   everyone,   however,   regards   this   shift   as   unqualified   progress.   Some   historians   contend   that   the standardization of time served chiefly the interests of commerce and industry, disciplining workers to the needs of the market while stripping local communities of a measure that had been, for all its inconveniences, their own. The debate over time&#x27;s meaning continues, but the practical question was settled long ago: when a train is due at four, the clock had better agree.</p>
+  </div>
+  <p id="progress">Answered: 0 / 5</p>
+  <div id="questions"></div>
+</div>
+
+<div id="result" class="hidden">
+  <h2 id="scoreLine"></h2>
+  <p id="copyLine"></p>
+  <button onclick="copyScore()">Copy score 复制成绩</button>
+  <span id="retryArea"></span>
+  <h2>Answer review 答案回顾</h2>
+  <div id="review"></div>
+</div>
+
+<script>
+const LESSON_ID = "SAT-Broad-P6";
+const RESULT_LABEL = "SAT Reading Broad Practice Passage 6";
+const TOTAL = 5;
+const QUESTIONS = [{"id": "Q26", "type": "Information and Ideas · Central Ideas and Details", "q": "Which choice best states the main idea of the passage?", "extra": null, "o": ["The railroad industry earned substantial profits from the introduction of standard time.", "The adoption of standard time changed how Americans experienced daily life, despite initial resistance.", "Nineteenth-century Americans were largely indifferent to the measurement of time.", "Clergymen and astronomers successfully prevented the standardization of time."], "a": 1, "e": "is correct because the passage describes the shift from local to standard time, the resistance it provoked, and the historians&#x27; argument that it transformed everyday experience. Choice A introduces profits the passage never discusses. Choice C is contradicted by the intensity of the protests. Choice D is directly contradicted by the statement that the objections faded within a generation."}, {"id": "Q27", "type": "Information and Ideas · Details", "q": "According to the passage, what practical problem did local time create for the railroads?", "extra": null, "o": ["Trains could not maintain consistent speeds across different time zones.", "Timetables became confusing, and trains on a single track could each believe itself on schedule.", "Passengers refused to travel across more than one local time.", "Railroad companies were required by law to observe local time."], "a": 1, "e": "is correct; the passage cites &quot;bewildering&quot; timetables and the danger that &quot;two trains running on a single track could each believe itself on schedule.&quot; Choice A confuses scheduling with mechanical speed. Choice C and Choice D describe reactions and requirements that the passage does not mention."}, {"id": "Q28", "type": "Information and Ideas · Inference", "q": "It can be inferred that the objections to standard time described in the passage were based largely on", "extra": null, "o": ["a belief that time should remain tied to local and natural rhythms.", "a desire on the part of all workers to lengthen the working day.", "opposition to the railroads&#x27; growing political influence.", "religious objections to the measurement of time in any form."], "a": 0, "e": "is correct because the objections invoke the sun&#x27;s highest point and an astronomer&#x27;s objection to altering &quot;the time ordained by nature,&quot; all reflecting attachment to local, natural rhythms. Choice B is wrong because some workers gained time and others lost it. Choice C is unsupported; the objection is to altering time, not to railroad influence as such. Choice D overgeneralizes from one clergyman&#x27;s argument to all religious opposition to measurement."}, {"id": "Q29", "type": "Craft and Structure · Words in Context", "q": "As used in the passage, the word &quot;tenable&quot; most nearly means", "extra": null, "o": ["defensible or sustainable.", "profitable.", "predictable.", "widely admired."], "a": 0, "e": "is correct. &quot;Made this system untenable&quot; means made it impossible to maintain or defend, given the demands of railroad travel. Choice B, Choice C, and Choice D substitute qualities that do not fit the phrase; the issue is viability, not profit, predictability, or popularity."}, {"id": "Q30", "type": "Information and Ideas · Command of Evidence", "q": "Which quotation from the passage best supports the claim that standard time changed time from something observed into something imposed by an external authority?", "extra": null, "o": ["&quot;Each town set its clocks by the sun.&quot;", "&quot;the change provoked open protest&quot;", "&quot;time was no longer something observed but something kept, measured by an impersonal authority&quot;", "&quot;when a train is due at four, the clock had better agree&quot;"], "a": 2, "e": "is correct because it states the transformation in exactly those terms—from observed to kept, measured by an impersonal authority. Choice A describes the earlier system, not the change. Choice B signals resistance but not the nature of the shift. Choice D illustrates the settled practical outcome rather than the conceptual change."}];
+
+function shuffle(arr){for(let i=arr.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]];}return arr;}
+
+let order=[], attempts=0, answered=0, correct=0, lastResult=null;
+
+function startQuiz(){
+  const name=document.getElementById('studentName').value.trim();
+  const cls=document.getElementById('studentClass').value.trim();
+  if(!name||!cls){alert('Please fill in your name and class. 请先填姓名和班级。');return;}
+  order = shuffle(QUESTIONS.map(qq=>({q:qq, opts: shuffle(qq.o.map((t,oi)=>({t, oi}))), done:false, isRight:false, chosen:null})));
+  answered=0; correct=0;
+  document.getElementById('progress').textContent='Answered: 0 / '+TOTAL;
+  const box=document.getElementById('questions'); box.innerHTML='';
+  order.forEach((item,n)=>{
+    const d=document.createElement('div'); d.className='q'; d.id='qbox'+n;
+    let html='<p class="skill">'+item.q.id+' · '+item.q.type+'</p>';
+    html+='<p>'+(n+1)+'. '+item.q.q+'</p>';
+    if(item.q.extra){ html+='<div class="extra">'+item.q.extra+'</div>'; }
+    item.opts.forEach((opt,oi)=>{
+      html+='<label><input type="radio" name="q'+n+'" value="'+oi+'" onclick="answerQuestion('+n+','+oi+')"> '+String.fromCharCode(65+oi)+'. '+opt.t+'</label>';
+    });
+    html+='<div class="explain hidden" id="exp'+n+'"></div>';
+    d.innerHTML=html;
+    box.appendChild(d);
+  });
+  document.getElementById('start').classList.add('hidden');
+  document.getElementById('result').classList.add('hidden');
+  document.getElementById('quiz').classList.remove('hidden');
+  window.scrollTo(0,0);
+}
+
+function answerQuestion(n, oi){
+  const item=order[n];
+  if(item.done) return;
+  item.done=true; item.chosen=item.opts[oi];
+  item.isRight = item.chosen.oi===item.q.a;
+  if(item.isRight) correct++;
+  answered++;
+  const box=document.getElementById('qbox'+n);
+  const labels=box.querySelectorAll('label');
+  labels.forEach((lab,li)=>{
+    const inp=lab.querySelector('input');
+    inp.disabled=true;
+    if(item.opts[li].oi===item.q.a){ lab.classList.add('correct-opt'); }
+    else if(li===oi){ lab.classList.add('wrong-opt'); }
+  });
+  const exp=document.getElementById('exp'+n);
+  exp.innerHTML=(item.isRight?'<span class="correct">✓ Correct</span>':'<span class="wrong">✗ Wrong</span> — the correct answer is <b>'+String.fromCharCode(65+item.opts.findIndex(o=>o.oi===item.q.a))+'. '+item.q.o[item.q.a]+'</b>')+'<br>'+item.q.e;
+  exp.classList.remove('hidden');
+  document.getElementById('progress').textContent='Answered: '+answered+' / '+TOTAL;
+  if(answered===TOTAL){ showReport(); }
+}
+
+function showReport(){
+  attempts++;
+  const name=document.getElementById('studentName').value.trim();
+  const cls=document.getElementById('studentClass').value.trim();
+  lastResult={name, class:cls, lesson: LESSON_ID, score:correct, total:TOTAL, attempts};
+  document.getElementById('scoreLine').textContent = name+' — Score: '+correct+' / '+TOTAL;
+  document.getElementById('copyLine').textContent = 'Score: '+correct+'/'+TOTAL+', correct: '+correct+'. Copy it and send it to your teacher.';
+  const rev=document.getElementById('review'); rev.innerHTML='';
+  order.forEach((item,n)=>{
+    const d=document.createElement('div'); d.className='review';
+    d.innerHTML='<p>'+(n+1)+'. ['+item.q.id+' · '+item.q.type+'] '+item.q.q+' — '+(item.isRight?'<span class="correct">✓ Correct</span>':'<span class="wrong">✗ Wrong</span>')+'</p>'
+      +'<p>Your answer: '+(item.chosen?item.chosen.t:'Not answered')+'</p>'
+      +'<p>Correct answer: '+item.q.o[item.q.a]+'</p>'
+      +'<p>'+item.q.e+'</p>';
+    rev.appendChild(d);
+  });
+  const ra=document.getElementById('retryArea');
+  if(attempts<2){ ra.innerHTML='<button class="secondary" onclick="startQuiz()">Retry once 再做一次</button>'; }
+  else { ra.innerHTML='<span>You have already retried once. 你已经重做过一次了。</span>'; }
+  document.getElementById('result').classList.remove('hidden');
+  window.scrollTo(0,0);
+}
+
+function copyScore(){
+  if(!lastResult) return;
+  const text = lastResult.name+' '+lastResult.class+' '+RESULT_LABEL+': '+lastResult.score+'/'+lastResult.total+', correct '+lastResult.score;
+  navigator.clipboard.writeText(text).then(()=>alert('Copied! 已复制。'));
+}
+
+</script>
+</body>
+</html>
