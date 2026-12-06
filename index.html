@@ -4,7 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SAT Reading Practice | M2 Education</title>
-<meta http-equiv="refresh" content="0; url=warden.html">
 <style>
 body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;max-width:760px;margin:0 auto;padding:20px;line-height:1.5;color:#111}
 .brand{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#14532D;font-weight:700}
@@ -14,7 +13,36 @@ h1{font-size:22px}
 <body>
 <p class="brand">M2 Education | Teacher Elise</p>
 <h1>SAT Reading Practice</h1>
-<p>正在打开老师推送的练习…… Opening the practice your teacher assigned. <a href="warden.html">如果没有自动跳转，请点这里</a></p>
-<script>window.location.replace('warden.html');</script>
+<p id="msg">正在打开老师推送的练习…… Opening the practice your teacher assigned.</p>
+<p><a id="fallbackLink" href="warden.html">如果没有自动跳转，请点这里</a></p>
+<script>
+const SUPABASE_URL = "https://eevflnkhcramoqaxvooo.supabase.co";
+const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVldmZsbmtoY3JhbW9xYXh2b29vIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYzMjA0NzEsImV4cCI6MjExMTg5NjQ3MX0.T5_9D7rtUAmsTPzGbrZ7VSXoavaPHI2YyvEx_VRhzQY";
+const FALLBACK_PAGE = "warden.html";
+
+function go(page){
+  var target = page ? page + ".html" : FALLBACK_PAGE;
+  document.getElementById('fallbackLink').href = target;
+  window.location.replace(target);
+}
+
+// Read the current pushed article (set from the teacher dashboard).
+// If the lookup fails or is slow, fall back to the default article.
+var done = false;
+function finish(page){ if(!done){ done = true; go(page); } }
+setTimeout(function(){ finish(null); }, 2500);
+fetch(SUPABASE_URL + '/rest/v1/results?select=lesson&name=eq.__push__&book=eq.sat&order=submitted_at.desc&limit=1', {
+  headers: {'apikey': SUPABASE_ANON_KEY, 'Authorization': 'Bearer ' + SUPABASE_ANON_KEY}
+}).then(function(res){
+  if(!res.ok) throw new Error('HTTP ' + res.status);
+  return res.json();
+}).then(function(data){
+  if(data.length && data[0].lesson && data[0].lesson.indexOf('PUSH:') === 0){
+    finish(data[0].lesson.slice(5));
+  } else {
+    finish(null);
+  }
+}).catch(function(){ finish(null); });
+</script>
 </body>
 </html>

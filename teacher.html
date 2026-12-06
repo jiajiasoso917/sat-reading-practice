@@ -44,9 +44,21 @@ th{background:#f4f7f4;color:#14532D}
   </p>
   <div class="filters card">
     <label>Class 班级 <select id="fClass"><option value="">All classes</option></select></label>
-    <label>Section 板块 <select id="fSection"><option value="">All sections</option><option value="Broad">Broad Practice 广泛练习</option><option value="Barchester">Barchester 专项</option><option value="Targeted">Targeted Practice 针对性练习</option></select></label>
+    <label>Section 板块 <select id="fSection"><option value="">All sections</option><option value="Broad">Broad Practice 广泛练习</option><option value="Barsetshire">Chronicles of Barsetshire 系列精读</option><option value="Targeted">Targeted Practice 针对性练习</option></select></label>
     <label>Quiz 题目 <select id="fQuiz"><option value="">All quizzes</option></select></label>
     <label>Name 姓名 <input id="fName" type="text" placeholder="Search name" style="width:160px" oninput="render()"></label>
+  </div>
+
+  <h2>Push assignment 推送练习</h2>
+  <div class="card">
+    <p class="note">学生只用一个固定链接，点开就是你现在推送的这一篇。换一篇，学生还是点同一个链接，打开就是新的一篇，不用再发新链接。</p>
+    <p>当前推送 Current article: <b id="currentPush">加载中…</b></p>
+    <p>
+      <label>推送哪一篇 Push <select id="pushSelect"></select></label>
+      <button onclick="pushArticle()">推送 Push</button>
+      <span id="pushMsg" style="margin-left:10px"></span>
+    </p>
+    <p class="note">固定学生链接 Fixed student link: https://sat-reading-practice-m2-education.vercel.app/</p>
   </div>
 
   <h2>All scores 全部成绩</h2>
@@ -69,9 +81,80 @@ let rows = [];
 function sectionOf(lesson){
   if(!lesson) return "";
   if(lesson.indexOf("SAT-Broad") === 0) return "Broad";
-  if(lesson.indexOf("SAT-Barchester") === 0) return "Barchester";
+  if(lesson.indexOf("SAT-Barchester") === 0) return "Barsetshire";
+  if(lesson.indexOf("SAT-Warden") === 0) return "Barsetshire";
   if(lesson.indexOf("SAT-Targeted") === 0) return "Targeted";
   return "Other";
+}
+
+// All 18 quiz pages, for the push picker. value = page file (no .html).
+const ARTICLES = [
+  {v:'broad-1', label:'Broad — Passage 1: Literary Fiction'},
+  {v:'broad-2', label:'Broad — Passage 2: Literary Fiction'},
+  {v:'broad-3', label:'Broad — Passage 3: Literary Fiction'},
+  {v:'broad-4', label:'Broad — Passage 4: History'},
+  {v:'broad-5', label:'Broad — Passage 5: Social Science'},
+  {v:'broad-6', label:'Broad — Passage 6: History'},
+  {v:'broad-7', label:'Broad — Passage 7: Natural Science'},
+  {v:'broad-8', label:'Broad — Passage 8: Natural Science'},
+  {v:'broad-9', label:'Broad — Passage 9: Social Issues'},
+  {v:'broad-10', label:'Broad — Passage 10: Social Issues'},
+  {v:'barchester', label:'Deep Dive — Barchester Towers, Chapter I (9题)'},
+  {v:'warden', label:'Deep Dive — The Warden, Chapter V (5题)'},
+  {v:'targeted-1', label:'Targeted — Group 1: Boundaries'},
+  {v:'targeted-2', label:'Targeted — Group 2: Form, Structure, and Sense'},
+  {v:'targeted-3', label:'Targeted — Group 3: Transitions'},
+  {v:'targeted-4', label:'Targeted — Group 4: Cross-Text Connections'},
+  {v:'targeted-5', label:'Targeted — Group 5: Quantitative'},
+  {v:'targeted-6', label:'Targeted — Group 6: Rhetorical Synthesis'}
+];
+
+function articleLabel(page){
+  const a = ARTICLES.find(x => x.v === page);
+  return a ? a.label : page;
+}
+
+function buildPushSelect(){
+  const sel = document.getElementById('pushSelect');
+  sel.innerHTML = ARTICLES.map(a => '<option value="' + a.v + '">' + esc(a.label) + '</option>').join('');
+}
+
+async function loadCurrentPush(){
+  try{
+    const res = await fetch(SUPABASE_URL + '/rest/v1/results?select=lesson,submitted_at&name=eq.__push__&book=eq.sat&order=submitted_at.desc&limit=1', {
+      headers: {'apikey': SUPABASE_ANON_KEY, 'Authorization': 'Bearer ' + SUPABASE_ANON_KEY}
+    });
+    if(!res.ok) throw new Error('HTTP ' + res.status);
+    const data = await res.json();
+    if(data.length && data[0].lesson && data[0].lesson.indexOf('PUSH:') === 0){
+      const page = data[0].lesson.slice(5);
+      document.getElementById('currentPush').textContent = articleLabel(page);
+      document.getElementById('pushSelect').value = page;
+    } else {
+      document.getElementById('currentPush').textContent = 'The Warden, Chapter V (默认)';
+      document.getElementById('pushSelect').value = 'warden';
+    }
+  }catch(e){
+    document.getElementById('currentPush').textContent = '读取失败，请刷新 (could not load)';
+  }
+}
+
+async function pushArticle(){
+  const page = document.getElementById('pushSelect').value;
+  const msg = document.getElementById('pushMsg');
+  msg.textContent = '推送中…';
+  try{
+    const res = await fetch(SUPABASE_URL + '/rest/v1/results', {
+      method: 'POST',
+      headers: {'apikey': SUPABASE_ANON_KEY, 'Authorization': 'Bearer ' + SUPABASE_ANON_KEY, 'Content-Type': 'application/json', 'Prefer': 'return=representation'},
+      body: JSON.stringify({book:'sat', lesson:'PUSH:' + page, name:'__push__', class:'__teacher__', score:0, correct_count:0, total_count:0})
+    });
+    if(!res.ok) throw new Error('HTTP ' + res.status);
+    msg.textContent = '已推送：' + articleLabel(page) + '。学生点固定链接打开就是这一篇。';
+    document.getElementById('currentPush').textContent = articleLabel(page);
+  }catch(e){
+    msg.textContent = '推送失败，请检查网络后重试。(' + e.message + ')';
+  }
 }
 
 function unlock(){
@@ -80,6 +163,8 @@ function unlock(){
     sessionStorage.setItem('sat-teacher-ok','1');
     document.getElementById('gate').classList.add('hidden');
     document.getElementById('dash').classList.remove('hidden');
+    buildPushSelect();
+    loadCurrentPush();
     loadData();
   } else {
     document.getElementById('pwErr').classList.remove('hidden');
@@ -89,6 +174,8 @@ function unlock(){
 if(sessionStorage.getItem('sat-teacher-ok') === '1'){
   document.getElementById('gate').classList.add('hidden');
   document.getElementById('dash').classList.remove('hidden');
+  buildPushSelect();
+  loadCurrentPush();
   loadData();
 }
 
@@ -99,7 +186,7 @@ async function loadData(){
       headers: {'apikey': SUPABASE_ANON_KEY, 'Authorization': 'Bearer ' + SUPABASE_ANON_KEY}
     });
     if(!res.ok) throw new Error('HTTP ' + res.status);
-    rows = await res.json();
+    rows = (await res.json()).filter(r => r.name !== '__push__');
     buildFilters();
     render();
   }catch(e){
