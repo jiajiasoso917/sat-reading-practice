@@ -136,6 +136,7 @@ function showReport(){
   const name=document.getElementById('studentName').value.trim();
   const cls=document.getElementById('studentClass').value.trim();
   lastResult={name, class:cls, lesson: LESSON_ID, score:correct, total:TOTAL, attempts};
+  saveScore(lastResult);
   document.getElementById('scoreLine').textContent = name+' — Score: '+correct+' / '+TOTAL;
   document.getElementById('copyLine').textContent = 'Score: '+correct+'/'+TOTAL+', correct: '+correct+'. Copy it and send it to your teacher.';
   const rev=document.getElementById('review'); rev.innerHTML='';
@@ -158,6 +159,17 @@ function copyScore(){
   if(!lastResult) return;
   const text = lastResult.name+' '+lastResult.class+' '+RESULT_LABEL+': '+lastResult.score+'/'+lastResult.total+', correct '+lastResult.score;
   navigator.clipboard.writeText(text).then(()=>alert('Copied! 已复制。'));
+}
+
+
+const SUPABASE_URL = "https://eevflnkhcramoqaxvooo.supabase.co";
+const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVldmZsbmtoY3JhbW9xYXh2b29vIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYzMjA0NzEsImV4cCI6MjExMTg5NjQ3MX0.T5_9D7rtUAmsTPzGbrZ7VSXoavaPHI2YyvEx_VRhzQY";
+
+async function saveScore(r){
+  if(!SUPABASE_URL || !SUPABASE_ANON_KEY) return;
+  try{
+    await fetch(SUPABASE_URL+'/rest/v1/results',{method:'POST',headers:{'apikey':SUPABASE_ANON_KEY,'Authorization':'Bearer '+SUPABASE_ANON_KEY,'Content-Type':'application/json','Prefer':'return=minimal'},body:JSON.stringify({name:r.name,class:r.class,lesson:r.lesson,score:r.score,correct_count:r.score,submitted_at:new Date().toISOString(),book:'sat',total_count:r.total})});
+  }catch(e){ /* keep the quiz working even if saving fails */ }
 }
 
 </script>

@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Teacher Dashboard — SAT Reading Practice | M2 Education</title>
+<style>
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;max-width:960px;margin:0 auto;padding:20px;line-height:1.5;color:#111}
+.brand{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#14532D;font-weight:700}
+h1{font-size:22px} h2{font-size:18px;margin-top:28px}
+button{padding:10px 18px;font-size:16px;cursor:pointer;border-radius:8px;border:1px solid #14532D;background:#14532D;color:#fff}
+button.secondary{background:#fff;color:#14532D}
+input,select{padding:8px;font-size:16px;box-sizing:border-box;margin:6px 0}
+input{width:100%}
+select{margin-right:10px}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:15px}
+th,td{border:1px solid #ccc;padding:6px 10px;text-align:left}
+th{background:#f4f7f4;color:#14532D}
+.hidden{display:none}
+.card{border:1px solid #ddd;border-radius:10px;padding:14px 16px;margin:14px 0}
+.filters{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center}
+.filters label{font-weight:600;font-size:14px}
+.note{color:#555;font-size:14px}
+.err{color:#b91c1c;font-weight:700}
+</style>
+</head>
+<body>
+<p class="brand">M2 Education | Teacher Elise</p>
+<h1>Teacher Dashboard — SAT Reading Practice 教师看分</h1>
+
+<div id="gate">
+  <p class="note">Teacher only. Enter the teacher password to view student scores.</p>
+  <label>Password <input id="pw" type="password" placeholder="Teacher password" onkeydown="if(event.key==='Enter')unlock()"></label>
+  <p><button onclick="unlock()">Enter 进入</button></p>
+  <p id="pwErr" class="err hidden">Wrong password. 密码不对。</p>
+</div>
+
+<div id="dash" class="hidden">
+  <p class="note">Scores are saved automatically when a student finishes a quiz (name + class). This page reads the SAT results only — WW3000 vocabulary scores are stored separately and are not shown here.</p>
+  <p>
+    <button onclick="loadData()">Refresh 刷新</button>
+    <button class="secondary" onclick="exportCSV()">Export CSV 导出</button>
+    <span id="countLine" style="margin-left:10px"></span>
+  </p>
+  <div class="filters card">
+    <label>Class 班级 <select id="fClass"><option value="">All classes</option></select></label>
+    <label>Section 板块 <select id="fSection"><option value="">All sections</option><option value="Broad">Broad Practice 广泛练习</option><option value="Barchester">Barchester 专项</option><option value="Targeted">Targeted Practice 针对性练习</option></select></label>
+    <label>Quiz 题目 <select id="fQuiz"><option value="">All quizzes</option></select></label>
+    <label>Name 姓名 <input id="fName" type="text" placeholder="Search name" style="width:160px" oninput="render()"></label>
+  </div>
+
+  <h2>All scores 全部成绩</h2>
+  <div id="tableWrap"></div>
+
+  <h2>Per-student summary 按学生汇总</h2>
+  <div id="studentWrap"></div>
+
+  <h2>Per-quiz summary 按题目汇总</h2>
+  <div id="quizWrap"></div>
+</div>
+
+<script>
+const SUPABASE_URL = "https://eevflnkhcramoqaxvooo.supabase.co";
+const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVldmZsbmtoY3JhbW9xYXh2b29vIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYzMjA0NzEsImV4cCI6MjExMTg5NjQ3MX0.T5_9D7rtUAmsTPzGbrZ7VSXoavaPHI2YyvEx_VRhzQY";
+const TEACHER_PASSWORD = "m2teacher";
+
+let rows = [];
+
+function sectionOf(lesson){
+  if(!lesson) return "";
+  if(lesson.indexOf("SAT-Broad") === 0) return "Broad";
+  if(lesson.indexOf("SAT-Barchester") === 0) return "Barchester";
+  if(lesson.indexOf("SAT-Targeted") === 0) return "Targeted";
+  return "Other";
+}
+
+function unlock(){
+  const v = document.getElementById('pw').value;
+  if(v === TEACHER_PASSWORD){
+    sessionStorage.setItem('sat-teacher-ok','1');
+    document.getElementById('gate').classList.add('hidden');
+    document.getElementById('dash').classList.remove('hidden');
+    loadData();
+  } else {
+    document.getElementById('pwErr').classList.remove('hidden');
+  }
+}
+
+if(sessionStorage.getItem('sat-teacher-ok') === '1'){
+  document.getElementById('gate').classList.add('hidden');
+  document.getElementById('dash').classList.remove('hidden');
+  loadData();
+}
+
+async function loadData(){
+  document.getElementById('countLine').textContent = 'Loading…';
+  try{
+    const res = await fetch(SUPABASE_URL + '/rest/v1/results?select=*&book=eq.sat&order=submitted_at.desc&limit=2000', {
+      headers: {'apikey': SUPABASE_ANON_KEY, 'Authorization': 'Bearer ' + SUPABASE_ANON_KEY}
+    });
+    if(!res.ok) throw new Error('HTTP ' + res.status);
+    rows = await res.json();
+    buildFilters();
+    render();
+  }catch(e){
+    document.getElementById('countLine').textContent = '';
+    document.getElementById('tableWrap').innerHTML = '<p class="err">Could not load scores. 请检查网络后点 Refresh。(' + e.message + ')</p>';
+  }
+}
+
+function buildFilters(){
+  const clsSel = document.getElementById('fClass');
+  const quizSel = document.getElementById('fQuiz');
+  const keepCls = clsSel.value, keepQuiz = quizSel.value;
+  const classes = [...new Set(rows.map(r => r.class).filter(Boolean))].sort();
+  const quizzes = [...new Set(rows.map(r => r.lesson).filter(Boolean))].sort();
+  clsSel.innerHTML = '<option value="">All classes</option>' + classes.map(c => '<option>' + esc(c) + '</option>').join('');
+  quizSel.innerHTML = '<option value="">All quizzes</option>' + quizzes.map(q => '<option>' + esc(q) + '</option>').join('');
+  if(classes.includes(keepCls)) clsSel.value = keepCls;
+  if(quizzes.includes(keepQuiz)) quizSel.value = keepQuiz;
+}
+
+function esc(s){ return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+function filteredRows(){
+  const fc = document.getElementById('fClass').value;
+  const fs = document.getElementById('fSection').value;
+  const fq = document.getElementById('fQuiz').value;
+  const fn = document.getElementById('fName').value.trim().toLowerCase();
+  return rows.filter(r => {
+    if(fc && r.class !== fc) return false;
+    if(fs && sectionOf(r.lesson) !== fs) return false;
+    if(fq && r.lesson !== fq) return false;
+    if(fn && String(r.name || '').toLowerCase().indexOf(fn) === -1) return false;
+    return true;
+  });
+}
+
+function pct(r){
+  const t = r.total_count || r.total || 0;
+  return t ? Math.round(100 * (r.score || 0) / t) : 0;
+}
+
+function render(){
+  const fr = filteredRows();
+  document.getElementById('countLine').textContent = fr.length + ' records · ' + rows.length + ' total';
+  let h = '<table><tr><th>Time 时间</th><th>Name 姓名</th><th>Class 班级</th><th>Section 板块</th><th>Quiz 题目</th><th>Score 成绩</th><th>%</th></tr>';
+  fr.forEach(r => {
+    const t = r.total_count || r.total || '';
+    h += '<tr><td>' + esc(String(r.submitted_at || '').slice(0, 16).replace('T', ' ')) + '</td><td>' + esc(r.name) + '</td><td>' + esc(r.class) + '</td><td>' + esc(sectionOf(r.lesson)) + '</td><td>' + esc(r.lesson) + '</td><td>' + (r.score == null ? '' : r.score + ' / ' + t) + '</td><td>' + pct(r) + '%</td></tr>';
+  });
+  h += '</table>';
+  if(!fr.length) h = '<p class="note">No scores match the filters. 没有符合条件的成绩。</p>';
+  document.getElementById('tableWrap').innerHTML = h;
+
+  // Per-student summary
+  const byStudent = {};
+  fr.forEach(r => {
+    const k = (r.name || '') + ' ｜ ' + (r.class || '');
+    (byStudent[k] = byStudent[k] || {n: 0, tot: 0, sum: 0, best: 0}).n++;
+    const t = r.total_count || r.total || 0;
+    if(t){ byStudent[k].tot++; byStudent[k].sum += (r.score || 0) / t; if((r.score || 0) / t > byStudent[k].best) byStudent[k].best = (r.score || 0) / t; }
+  });
+  let sh = '<table><tr><th>Student 学生</th><th>Quizzes done 完成套数</th><th>Avg % 平均</th><th>Best % 最高</th></tr>';
+  Object.keys(byStudent).sort().forEach(k => {
+    const s = byStudent[k];
+    sh += '<tr><td>' + esc(k) + '</td><td>' + s.n + '</td><td>' + (s.tot ? Math.round(100 * s.sum / s.tot) + '%' : '—') + '</td><td>' + (s.tot ? Math.round(100 * s.best) + '%' : '—') + '</td></tr>';
+  });
+  sh += '</table>';
+  if(!Object.keys(byStudent).length) sh = '<p class="note">No data. 暂无数据。</p>';
+  document.getElementById('studentWrap').innerHTML = sh;
+
+  // Per-quiz summary
+  const byQuiz = {};
+  fr.forEach(r => {
+    const k = r.lesson || '';
+    (byQuiz[k] = byQuiz[k] || {n: 0, tot: 0, sum: 0}).n++;
+    const t = r.total_count || r.total || 0;
+    if(t){ byQuiz[k].tot++; byQuiz[k].sum += (r.score || 0) / t; }
+  });
+  let qh = '<table><tr><th>Quiz 题目</th><th>Section 板块</th><th>Attempts 人次</th><th>Avg % 平均</th></tr>';
+  Object.keys(byQuiz).sort().forEach(k => {
+    const s = byQuiz[k];
+    qh += '<tr><td>' + esc(k) + '</td><td>' + esc(sectionOf(k)) + '</td><td>' + s.n + '</td><td>' + (s.tot ? Math.round(100 * s.sum / s.tot) + '%' : '—') + '</td></tr>';
+  });
+  qh += '</table>';
+  if(!Object.keys(byQuiz).length) qh = '<p class="note">No data. 暂无数据。</p>';
+  document.getElementById('quizWrap').innerHTML = qh;
+}
+
+document.getElementById('fClass').addEventListener('change', render);
+document.getElementById('fSection').addEventListener('change', render);
+document.getElementById('fQuiz').addEventListener('change', render);
+
+function exportCSV(){
+  const fr = filteredRows();
+  const head = ['submitted_at','name','class','section','quiz','score','total','correct_count'];
+  const lines = [head.join(',')];
+  fr.forEach(r => {
+    const vals = [
+      r.submitted_at || '',
+      r.name || '',
+      r.class || '',
+      sectionOf(r.lesson),
+      r.lesson || '',
+      r.score == null ? '' : r.score,
+      r.total_count || r.total || '',
+      r.correct_count == null ? '' : r.correct_count
+    ].map(v => '"' + String(v).replace(/"/g, '""') + '"');
+    lines.push(vals.join(','));
+  });
+  const blob = new Blob(["\uFEFF" + lines.join('\n')], {type: 'text/csv;charset=utf-8'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'sat-scores-' + new Date().toISOString().slice(0, 10) + '.csv';
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+</script>
+</body>
+</html>
